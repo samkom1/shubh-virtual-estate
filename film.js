@@ -5,11 +5,11 @@ import {bring,open,field,release} from './film-worker.js';
 const pad=i=>String(i).padStart(4,'0'),TAU=Math.PI*2,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),soft=k=>k*k*(3-2*k),mod=(a,n)=>((a%n)+n)%n;
 export const level=f=>{const z=f===0?0:f===20?66.2:5+(f-1)*3.2,h=f===0?5:f>18?3.6:3.2,x=f>18?15:21,y=f>18?8:10.4;return[[-x,-y,z],[x,y,z+h]]};
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
-const RATIO=9/16,LIMIT=290,PACKED=45,SMALL=640*360*4/1e6;      // megabytes: everything together, and the packed full pictures in it
+const RATIO=9/16,LIMIT=290,TINY=640*360*4/1e6;      // megabytes: everything together, and the packed full pictures in it
 
-export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},calm=false,stage='auto',limit=LIMIT}){
-  const want=(innerWidth<700?innerWidth:Math.max(innerWidth,innerHeight/RATIO))*Math.min(devicePixelRatio,2),slow=/2g|3g/.test(navigator.connection?.effectiveType||'')||navigator.connection?.saveData;
-  const width=slow?info.sizes[0]:info.sizes.find(s=>s>=want*.85)||info.sizes.at(-1),low=info.sizes[0]<width?info.sizes[0]:0;      // low: the small set, a coarse version of the whole story
+export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},calm=false,stage='auto',limit=LIMIT,packed:PACKED=45,crew:many=2,head=0,patience=9000}){      // head: so many sharp pictures of the beginning are there before the page opens. patience: but no longer than this, in ms
+  const want=Math.max(innerWidth,innerHeight/RATIO)*Math.min(devicePixelRatio,2),slow=/2g|3g/.test(navigator.connection?.effectiveType||'')||navigator.connection?.saveData;
+  const width=slow?info.sizes[0]:info.sizes.find((s,i)=>s>=want*.85&&(i||info.sizes.length<2))||info.sizes.at(-1),low=info.sizes[0]<width?info.sizes[0]:0;      // low: the small set, a coarse version of the whole story
   const wide=info.fine&&width===info.sizes.at(-1)?info.fine:null,finer=new Set(wide?wide.keys.split(' '):[]),wideOf=k=>finer.has(k)?wide.width:width;      // fine: the places where the visitor rests, as single larger pictures
   const J=info.journey,O=info.orbit,E=info.enter||0,count={j:J,o:O,e:E},names=[],known=new Set();for(const [k,n] of[['j',J],['e',E],['o',O]])for(let i=0;i<n;i++){names.push(k+i);known.add(k+i)}
   let t=0,goal=0,go=0,goGoal=0,spin=0,spinTo=0,vt=0,vg=0,vs=0,drawn='',dirty=true,floor=null,dead=false,ahead=1,speed=0,sharp=0,settle=0,still=0,first=true,live=true,held=null,pose=null,nearer=1,resting=false,tell=()=>{};      // pose: the picture is moved by journey.js. resting: a room is open, the memory belongs to it
@@ -22,7 +22,7 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
     const h={w:new Worker(new URL('./film-worker.js',import.meta.url),{type:'module'})};h.w.onerror=e=>{e.preventDefault?.();solo()};
     h.w.onmessage=({data:m})=>{const c=calls.get(m.id);if(!c)return;if(m.items)return c.give(m.items,m.whole);calls.delete(m.id);m.wrong?c.no(Error(m.wrong)):c.yes(m.done)};return h;
   }
-  try{crew=[hire(),hire()]}catch{alone=true}
+  try{crew=Array.from({length:many},hire)}catch{alone=true}
   function ask(op,arg,give){const c={op,arg,give,cut:new AbortController()};c.stop=()=>{c.cut.abort();c.w?.postMessage({op:'stop',arg:c.id})};
     c.end=new Promise((yes,no)=>{c.yes=yes;c.no=no;if(alone)return local(c).then(yes,no);
       const h=crew[op==='bring'?0:turnOf++%crew.length];      // always the same two: each helper that is sent away leaves a few megabytes behind for good
@@ -58,11 +58,12 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
 
   // ---- loading: one sharp picture, a few across the whole story, then sharp ones around the visitor and the rest of the coarse version
   const start=small||(!full.packs&&width<1000?full:null);      // the set that gives the coarse version. On a slow line that is the only one
-  const boot=new Set(start?names.filter(k=>+k.slice(1)%16===0||k==='j'+(J-1)||k==='e'+(E-1)):[]),need=info.packs?1:boot.size+1;
+  const lead=slow||!head||full.packs?[]:[...Array(Math.min(head,J))].map((_,i)=>'j'+i).concat('j'+(J-1));
+  const boot=new Set(start?names.filter(k=>+k.slice(1)%16===0||k==='j'+(J-1)||k==='e'+(E-1)):[]),need=info.packs?1:boot.size+1+lead.length;
   let ready,failed=0,opened_=false,firstDone=false,total=small?names.length:full.packs?full.packs.length:Math.min(names.length,190),packsDone=0,timer=0;const opened=new Promise(r=>ready=r),jobs=new Set(),began=performance.now();
   const got=()=>small?small.blob.size:full.packs?packsDone:full.blob.size,room=()=>full.packs?1e9:Math.floor(PACKED*.9e6/(full.blob.size?full.bytes/full.blob.size:3e5));
   function gate(){
-    let n=0;for(const k of boot)if(start.blob.has(k)||start.lost.has(k))n++;const seen=full.packs?packsDone>0:firstDone||full.lost.has('j0'),done=info.packs?+(packsDone>0):n+ +seen;onLoad(clamp(got()/total),clamp(done/need));
+    let n=0;for(const k of boot)if(start.blob.has(k)||start.lost.has(k))n++;const seen=full.packs?packsDone>0:firstDone||full.lost.has('j0'),led=lead.filter(k=>full.blob.has(k)||full.lost.has(k)).length,waited=performance.now()-began>patience,done=info.packs?+(packsDone>0):n+ +seen+(waited&&n===boot.size&&seen?lead.length:led);onLoad(clamp(got()/total),clamp(done/need));
     if(opened_)return;if(done>=need&&(firstDone||full.lost.has('j0'))||n===boot.size&&n&&performance.now()-began>6000){opened_=true;first=false;ready(sets.some(s=>s!==path&&s.blob.size>0))}
   }
   function run(s,j){
@@ -78,14 +79,15 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
     if(full.packs){while(full.packs.length&&open_(full)<3){let p=full.packs.shift();if(typeof p==='string')p={pack:p,keys:[],arg:{url:full.dir+p,as:'json'}};run(full,p)}}
     else if(opened_){const keep=new Set(order.slice(0,room()*1.3|0).map(o=>o[1]));for(const c of jobs)if(c.set===full&&!c.keys.some(k=>keep.has(k))){c.stop();jobs.delete(c);c.keys.forEach(k=>full.busy.delete(k))}}      // the visitor went somewhere else: so does the loading
     if(first&&miss(full,'j0')&&!full.packs){const j=job(full,'j0');if(j.arg.part&&j.keys.length>1){j.arg.items=j.arg.items.filter(a=>a[0]==='j0');j.keys=['j0']}run(full,j)}
+    if(!opened_&&lead.length&&!small?.lost.size&&[...boot].every(k=>!miss(start,k))&&miss(full,'j'+(J-1)))run(full,job(full,'j'+(J-1)));      // the finished tower, where the visitor rests
     if(!opened_){for(const k of boot)if(jobs.size<lanes+2&&miss(start,k))run(start,job(start,k));if(!start&&full.blob.size<1&&!full.packs)return}
     if(first&&start&&[...boot].some(k=>miss(start,k)))return;
     for(let guard=0;jobs.size<lanes&&guard<12;guard++){
-      let best=null,cost=1e9;const n=room(),fast=Math.abs(speed)>70;
+      let best=null,cost=1e9;const n=room(),fast=Math.abs(speed)>70,hurry=low>640&&Math.abs(speed)>8&&small.blob.size<names.length?40:0;
       order.forEach(([d,k],i)=>{
         if(small&&miss(small,k)){const c=d<2?-3:+k.slice(1)%8===0?1.5+d*.02:d<24?d*.6:20+Math.min(d,400)*.05;if(c<cost){cost=c;best=[small,k]}}
         if(path&&miss(path,k)&&path.at.has(k)){const c=d<2?-2:d*.6+1;if(c<cost){cost=c;best=[path,k]}}
-        if(!full.packs&&live&&i<n&&miss(full,k)&&!(fast&&d>14)&&(!small||open_(full)<lanes-1)){const c=d<5?-1+d*.4:d+2;if(c<cost){cost=c;best=[full,k]}}
+        if(!full.packs&&live&&i<n&&miss(full,k)&&!(fast&&d>14)&&(!small||open_(full)<lanes-1)){const c=(d<5?-1+d*.4:d+2)+hurry;if(c<cost){cost=c;best=[full,k]}}
       });
       if(!best)break;const j=job(...best);if(!j)break;run(best[0],j);
     }
@@ -95,8 +97,8 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
   const big=new Map(),little=new Map(),paths=new Map(),opening=new Set(),queue=[];let view_=null,megs=0,backKey='';
   const near_=()=>end()&&go<=0||pose?wide?.width||width:width,fit_=(k=1,most=near_())=>Math.min(most,Math.round(plain().W*Math.min(devicePixelRatio||1,2)*k));
   const weight=()=>{const w=fit_();return w*w*RATIO*4/1e6},shell=()=>canvas.width*canvas.height*8/1e6;
-  const anchors=names.filter(k=>+k.slice(1)%16===0),LITTLE=24;
-  function room2(){const packed=(full.packs?full.bytes/1e6:PACKED)+(small?13:0)+(path?path.bytes/1e6:0);return clamp(Math.floor((limit-shell()-packed-(LITTLE+anchors.length)*SMALL-2*weight())/weight()),3,36)}
+  const anchors=names.filter(k=>+k.slice(1)%16===0),LITTLE=limit<280?14:24,SMALL=low?low*low*RATIO*4/1e6:TINY;
+  function room2(){const packed=(full.packs?full.bytes/1e6:PACKED)+(small?small.bytes/1e6:0)+(path?path.bytes/1e6:0);return clamp(Math.floor((limit-shell()-packed-LITTLE*SMALL-anchors.length*TINY-2*weight())/weight()),3,36)}
   const ok=k=>big.get(k)?.done||little.get(k)?.done;
   function unpack(){
     if(!view_)return;sort();const w=fit_(),n=resting?1:pose?Math.max(1,Math.min(big.size,room2())):live?Math.min(room2(),36):2;      // on the way to a floor or back nothing else is unpacked
@@ -106,14 +108,14 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
     for(const k of[pair.a,...near,...order.slice(0,24).map(o=>o[1])])if(k&&path?.blob.has(k)&&!paths.has(k)&&!opening.has('m'+k)&&opening.size<12){opening.add('m'+k);
       ask('field',{data:path.blob.get(k),grid:info.motion.grid}).end.then(r=>{paths.set(k,view_.path(r.out,info.motion.grid));if(paths.size>70){const f=[...paths.keys()].map(q=>[far(q,+q.slice(1)),q]).sort((a,b)=>b[0]-a[0])[0][1];view_.free(paths.get(f));paths.delete(f)}dirty=true},()=>path.blob.delete(k)).finally(()=>opening.delete('m'+k))}
     // the coarse version
-    const wishL=[...new Set([pair.a,pair.b,...(live&&!pose?anchors:[]),...near,...order.slice(0,resting||pose?3:LITTLE).map(o=>o[1])].filter(Boolean))],keepL=new Set(wishL);
-    for(const k of wishL){if(busyLittle>5)break;const b=rough(k)||(small?null:fine(k));if(!b||little.has(k)||opening.has('l'+k))continue;busyLittle++;opening.add('l'+k);ask('open',{data:b,width:small?0:640}).end.then(r=>take(little,k,r),()=>{small?.blob.delete(k);opening.delete('l'+k)})}
-    for(const k of little.keys())if(!keepL.has(k)&&little.size>wishL.length)drop(little,k);
+    const close_=new Set([pair.a,pair.b,...near,...order.slice(0,LITTLE).map(o=>o[1])]),wishL=[...new Set([pair.a,pair.b,...(live&&!pose?anchors:[]),...near,...order.slice(0,resting||pose?3:LITTLE).map(o=>o[1])].filter(Boolean))],keepL=new Set(wishL);
+    for(const k of wishL){if(busyLittle>5)break;const b=rough(k)||(small?null:fine(k));const tiny=!small||low>640&&!close_.has(k),L=little.get(k);if(!b||opening.has('l'+k)||L&&(tiny||L.w>640))continue;busyLittle++;opening.add('l'+k);ask('open',{data:b,width:tiny?640:0}).end.then(r=>take(little,k,r),()=>{small?.blob.delete(k);opening.delete('l'+k)})}
+    for(const [k,s] of little){if(!keepL.has(k)&&little.size>wishL.length)drop(little,k);else if(s.w>640&&!close_.has(k)&&anchors.includes(k)&&far(k,+k.slice(1))>LITTLE*1.5)drop(little,k)}
     // the full pictures. At high speed first those at the place where the visitor will stop
     const wish=[];for(const k of[pair.p<.999&&pair.a,pair.p>.001&&pair.b])if(k&&Math.abs(speed)<50)wish.push(k);for(const [,k] of order){if(wish.length>=n)break;if(!wish.includes(k))wish.push(k)}
     const keep=new Set(wish);for(let i=queue.length-1;i>=0;i--){const q=queue[i];if(!(q.map===big?keep:keepL).has(q.k))away_(queue.splice(i,1)[0])}      // no longer wanted
     for(const [k,s] of big)if(!keep.has(k)&&(big.size+busyBig>=n||!live))drop(big,k);
-    for(const k of wish){if(busyBig>2||big.size+busyBig>=n+1)break;const b=fine(k),have=big.get(k),mid=k===pair.a&&nearer>1,w=fit_(1,wideOf(k)),W=mid?fit_(nearer,wideOf(k)):w;if(!b||opening.has('b'+k)||have&&have.w>=W*.98&&(have.w<=w*1.3||k===pair.a))continue;busyBig++;opening.add('b'+k);
+    for(const k of wish){if(busyBig>many||big.size+busyBig>=n+1)break;const b=fine(k),have=big.get(k),mid=k===pair.a&&nearer>1,w=fit_(1,wideOf(k)),W=mid?fit_(nearer,wideOf(k)):w;if(!b||opening.has('b'+k)||have&&have.w>=W*.98&&(have.w<=w*1.3||k===pair.a))continue;busyBig++;opening.add('b'+k);
       ask('open',{data:b,width:W!==wideOf(k)?W:0,strips:view_.strips(W)}).end.then(r=>take(big,k,r),()=>{const x=full.blob.get(k);if(x){full.bytes-=x.byteLength;full.blob.delete(k);full.lost.add(k)}opening.delete('b'+k)})}
     megs=0;for(const s of big.values())megs+=s.mb;for(const s of little.values())megs+=s.mb;for(const q of queue)megs+=q.r.w*q.r.h*4/1e6;
   }
@@ -224,7 +226,7 @@ export function createFilm({canvas,back,info,base='assets/film/',onLoad=()=>{},c
     onDraw:f=>{tell=f;told=-1;dirty=true},live:v=>{live=v;dirty=true;if(v){rest(false);load()}},rest,
     // for journey.js: the camera, the place of the picture on the page, and moving it. pose: { box, dim, quads } or null
     view,box:plain,seen:()=>closer(),near:k=>{nearer=k},hold:()=>{if(O)spinTo=Math.round((spin+vs*.08)/TAU*O)/O*TAU},pose:p=>{pose=p;if(p&&live)draw();else dirty=true},
-    state:()=>({t,go,spin,zoom,drawn,loaded:Math.max(small?.blob.size||0,full.blob.size),bits:big.size,failed,width,sharp,at:now(),near:little.size,paths:paths.size,stage:view_?.kind,workers:crew.length,packed:sets.reduce((n,s)=>n+s.bytes,0)/1e6,memory:megs+shell()+sets.reduce((n,s)=>n+s.bytes,0)/1e6+paths.size*.115,jobs:jobs.size}),
+    state:()=>({t,go,spin,zoom,drawn,loaded:Math.max(small?.blob.size||0,full.blob.size),bits:big.size,failed,width,sharp,shown:Math.round(Math.max(little.get(drawn)?.w||0,(big.get(drawn)?.w||0)*(sharp>.5))),at:now(),near:little.size,paths:paths.size,stage:view_?.kind,workers:crew.length,packed:sets.reduce((n,s)=>n+s.bytes,0)/1e6,memory:megs+shell()+sets.reduce((n,s)=>n+s.bytes,0)/1e6+paths.size*.115,jobs:jobs.size}),
     _hold:(kind,at)=>{held=kind?[kind,at]:null;orderKey='';dirty=true}, // for tests: stand still between two pictures
     _put:async(k,b)=>{const a=b.arrayBuffer?await b.arrayBuffer():b;full.blob.set(k,a);full.bytes+=a.byteLength;dirty=true}
   };
