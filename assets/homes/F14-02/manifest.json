@@ -1,0 +1,358 @@
+{
+ "home": "F14-02",
+ "entry": "living-1",
+ "name": "3 BHK Premium",
+ "plan": "plan_F14-02.svg",
+ "origin": [
+  0,
+  8.75
+ ],
+ "ceiling": 2.7,
+ "data": "F14-02",
+ "viewpoints": [
+  {
+   "id": "living-1",
+   "room": "Living room",
+   "x": 4.522,
+   "y": 3.304,
+   "z": 1.6,
+   "links": [
+    "dining-1",
+    "master-1",
+    "bed2-1",
+    "balcony-1"
+   ],
+   "via": {
+    "dining-1": [
+     [
+      4.54,
+      5.097,
+      1.6
+     ],
+     [
+      6.725,
+      5.102,
+      1.6
+     ]
+    ],
+    "master-1": [
+     [
+      4.27,
+      4.38,
+      1.6
+     ],
+     [
+      3.2,
+      4.42,
+      1.6
+     ]
+    ],
+    "bed2-1": [
+     [
+      4.59,
+      5.042,
+      1.6
+     ],
+     [
+      6.67,
+      5.007,
+      1.6
+     ],
+     [
+      7.489,
+      4.56,
+      1.6
+     ],
+     [
+      10.39,
+      4.534,
+      1.6
+     ]
+    ],
+    "balcony-1": [
+     [
+      4.428,
+      2.204,
+      1.6
+     ],
+     [
+      5.015,
+      1.678,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 125,
+   "small": "living-1_4k.jpg",
+   "large": "living-1_8k.jpg",
+   "dusk": true
+  },
+  {
+   "id": "dining-1",
+   "room": "Dining",
+   "x": 6.899,
+   "y": 6.423,
+   "z": 1.6,
+   "links": [
+    "living-1",
+    "kitchen-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      6.725,
+      5.102,
+      1.6
+     ],
+     [
+      4.54,
+      5.097,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 280,
+   "small": "dining-1_4k.jpg",
+   "large": "dining-1_8k.jpg",
+   "dusk": true
+  },
+  {
+   "id": "kitchen-1",
+   "room": "Kitchen",
+   "x": 9.395,
+   "y": 6.517,
+   "z": 1.6,
+   "links": [
+    "dining-1"
+   ],
+   "startYaw": 20,
+   "small": "kitchen-1_4k.jpg",
+   "large": "kitchen-1_8k.jpg",
+   "via": {}
+  },
+  {
+   "id": "master-1",
+   "room": "Main bedroom",
+   "x": 2.825,
+   "y": 3.967,
+   "z": 1.6,
+   "links": [
+    "living-1",
+    "master-bath-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      3.2,
+      4.42,
+      1.6
+     ],
+     [
+      4.27,
+      4.38,
+      1.6
+     ]
+    ],
+    "master-bath-1": [
+     [
+      1.943,
+      4.425,
+      1.6
+     ],
+     [
+      0.873,
+      4.579,
+      1.6
+     ],
+     [
+      0.843,
+      6.941,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 225,
+   "small": "master-1_4k.jpg",
+   "large": "master-1_8k.jpg",
+   "dusk": true
+  },
+  {
+   "id": "master-bath-1",
+   "room": "En suite",
+   "x": 1.427,
+   "y": 7.41,
+   "z": 1.6,
+   "links": [
+    "master-1"
+   ],
+   "via": {
+    "master-1": [
+     [
+      0.843,
+      6.941,
+      1.6
+     ],
+     [
+      0.873,
+      4.579,
+      1.6
+     ],
+     [
+      1.943,
+      4.425,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 20,
+   "small": "master-bath-1_4k.jpg",
+   "large": "master-bath-1_8k.jpg"
+  },
+  {
+   "id": "bed2-1",
+   "room": "Bedroom 2",
+   "x": 10.29,
+   "y": 2.975,
+   "z": 1.6,
+   "links": [
+    "living-1",
+    "bed3-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      10.39,
+      4.534,
+      1.6
+     ],
+     [
+      7.489,
+      4.56,
+      1.6
+     ],
+     [
+      6.67,
+      5.007,
+      1.6
+     ],
+     [
+      4.59,
+      5.042,
+      1.6
+     ]
+    ],
+    "bed3-1": [
+     [
+      10.385,
+      4.534,
+      1.6
+     ],
+     [
+      11.69,
+      4.534,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 212,
+   "small": "bed2-1_4k.jpg",
+   "large": "bed2-1_8k.jpg"
+  },
+  {
+   "id": "bed3-1",
+   "room": "Bedroom 3",
+   "x": 11.78,
+   "y": 3.35,
+   "z": 1.6,
+   "links": [
+    "bed2-1",
+    "bath-1"
+   ],
+   "via": {
+    "bed2-1": [
+     [
+      11.69,
+      4.534,
+      1.6
+     ],
+     [
+      10.385,
+      4.534,
+      1.6
+     ]
+    ],
+    "bath-1": [
+     [
+      11.69,
+      4.535,
+      1.6
+     ],
+     [
+      11.86,
+      5.428,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 148,
+   "small": "bed3-1_4k.jpg",
+   "large": "bed3-1_8k.jpg"
+  },
+  {
+   "id": "bath-1",
+   "room": "Shared bathroom",
+   "x": 11.955,
+   "y": 5.734,
+   "z": 1.6,
+   "links": [
+    "bed3-1"
+   ],
+   "via": {
+    "bed3-1": [
+     [
+      11.86,
+      5.428,
+      1.6
+     ],
+     [
+      11.69,
+      4.535,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 45,
+   "small": "bath-1_4k.jpg",
+   "large": "bath-1_8k.jpg"
+  },
+  {
+   "id": "balcony-1",
+   "room": "Balcony",
+   "x": 5.014,
+   "y": 0.724,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      5.015,
+      1.678,
+      1.6
+     ],
+     [
+      4.428,
+      2.204,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 140,
+   "small": "balcony-1_4k.jpg",
+   "large": "balcony-1_8k.jpg",
+   "dusk": true
+  }
+ ],
+ "packs": true
+}

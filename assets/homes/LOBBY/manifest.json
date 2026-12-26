@@ -1,0 +1,114 @@
+{
+ "home": "LOBBY",
+ "entry": "lobby-1",
+ "name": "Lobby",
+ "plan": "plan_LOBBY.svg",
+ "origin": [
+  20.75,
+  2.14
+ ],
+ "ceiling": 4.3,
+ "floor": 0.045,
+ "viewpoints": [
+  {
+   "id": "lobby-1",
+   "room": "Lobby",
+   "x": 0,
+   "y": -5.6,
+   "z": 1.66,
+   "links": [
+    "lounge-1"
+   ],
+   "via": {
+    "lounge-1": [
+     [
+      3.7,
+      -4.67,
+      1.66
+     ],
+     [
+      5.43,
+      -4.67,
+      1.66
+     ]
+    ]
+   },
+   "startYaw": 0,
+   "small": "lobby-1_4k.jpg",
+   "large": "lobby-1_8k.jpg"
+  },
+  {
+   "id": "lounge-1",
+   "room": "Lounge",
+   "x": 7.44,
+   "y": -5.86,
+   "z": 1.66,
+   "links": [
+    "lobby-1",
+    "lifts-1"
+   ],
+   "via": {
+    "lobby-1": [
+     [
+      5.43,
+      -4.67,
+      1.66
+     ],
+     [
+      3.7,
+      -4.67,
+      1.66
+     ]
+    ],
+    "lifts-1": [
+     [
+      5.63,
+      -4.24,
+      1.66
+     ],
+     [
+      5.63,
+      -0.45,
+      1.66
+     ]
+    ]
+   },
+   "startYaw": 48,
+   "small": "lounge-1_4k.jpg",
+   "large": "lounge-1_8k.jpg"
+  },
+  {
+   "id": "lifts-1",
+   "room": "Lifts",
+   "x": 9.5,
+   "y": -0.4,
+   "z": 1.66,
+   "links": [
+    "lounge-1"
+   ],
+   "via": {
+    "lounge-1": [
+     [
+      5.63,
+      -0.45,
+      1.66
+     ],
+     [
+      5.63,
+      -4.24,
+      1.66
+     ]
+    ]
+   },
+   "startYaw": 0,
+   "small": "lifts-1_4k.jpg",
+   "large": "lifts-1_8k.jpg",
+   "lift": [
+    9.5,
+    1.94,
+    1.5
+   ]
+  }
+ ],
+ "packs": true
+}

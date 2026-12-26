@@ -1,0 +1,212 @@
+{
+ "home": "F01-05",
+ "entry": "living-1",
+ "name": "Flat 05",
+ "plan": "plan_F01-05.svg",
+ "origin": [
+  3.85,
+  7.3
+ ],
+ "ceiling": 2.7,
+ "data": "F01-05",
+ "viewpoints": [
+  {
+   "id": "living-1",
+   "room": "Living room",
+   "x": 1.35,
+   "y": 2.75,
+   "z": 1.6,
+   "links": [
+    "window-1",
+    "dining-1"
+   ],
+   "startYaw": 128,
+   "small": "living-1_4k.jpg",
+   "large": "living-1_8k.jpg",
+   "via": {},
+   "dusk": true
+  },
+  {
+   "id": "window-1",
+   "room": "Window",
+   "x": 2.9,
+   "y": 0.5,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "startYaw": 20,
+   "small": "window-1_4k.jpg",
+   "large": "window-1_8k.jpg",
+   "via": {},
+   "dusk": true
+  },
+  {
+   "id": "dining-1",
+   "room": "Dining",
+   "x": 1.87,
+   "y": 4.8,
+   "z": 1.6,
+   "links": [
+    "living-1",
+    "passage-1",
+    "kitchen-1",
+    "bed2-1"
+   ],
+   "via": {
+    "bed2-1": [
+     [
+      2.12,
+      5.7,
+      1.6
+     ],
+     [
+      2.12,
+      6.59,
+      1.6
+     ],
+     [
+      2.78,
+      6.59,
+      1.6
+     ]
+    ],
+    "kitchen-1": [
+     [
+      0.32,
+      4.77,
+      1.6
+     ],
+     [
+      0.21,
+      5.38,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 315,
+   "small": "dining-1_4k.jpg",
+   "large": "dining-1_8k.jpg"
+  },
+  {
+   "id": "passage-1",
+   "room": "Passage",
+   "x": -0.68,
+   "y": 3.885,
+   "z": 1.6,
+   "links": [
+    "dining-1",
+    "master-2",
+    "bath-1"
+   ],
+   "startYaw": 100,
+   "small": "passage-1_4k.jpg",
+   "large": "passage-1_8k.jpg",
+   "via": {}
+  },
+  {
+   "id": "kitchen-1",
+   "room": "Kitchen",
+   "x": -1.76,
+   "y": 5.61,
+   "z": 1.6,
+   "links": [
+    "dining-1"
+   ],
+   "via": {
+    "dining-1": [
+     [
+      0.21,
+      5.38,
+      1.6
+     ],
+     [
+      0.32,
+      4.77,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 15,
+   "small": "kitchen-1_4k.jpg",
+   "large": "kitchen-1_8k.jpg"
+  },
+  {
+   "id": "master-1",
+   "room": "Main bedroom",
+   "x": -0.67,
+   "y": 0.083,
+   "z": 1.6,
+   "links": [
+    "master-2"
+   ],
+   "startYaw": 300,
+   "small": "master-1_4k.jpg",
+   "large": "master-1_8k.jpg",
+   "via": {}
+  },
+  {
+   "id": "master-2",
+   "room": "Main bedroom",
+   "x": -0.81,
+   "y": 1.84,
+   "z": 1.6,
+   "links": [
+    "passage-1",
+    "master-1"
+   ],
+   "startYaw": 222,
+   "small": "master-2_4k.jpg",
+   "large": "master-2_8k.jpg",
+   "via": {},
+   "dusk": true
+  },
+  {
+   "id": "bath-1",
+   "room": "Bathroom",
+   "x": -2.026,
+   "y": 3.469,
+   "z": 1.6,
+   "links": [
+    "passage-1"
+   ],
+   "startYaw": 330,
+   "small": "bath-1_4k.jpg",
+   "large": "bath-1_8k.jpg",
+   "via": {}
+  },
+  {
+   "id": "bed2-1",
+   "room": "Second bedroom",
+   "x": 3.888,
+   "y": 6.571,
+   "z": 1.6,
+   "links": [
+    "dining-1"
+   ],
+   "via": {
+    "dining-1": [
+     [
+      2.78,
+      6.59,
+      1.6
+     ],
+     [
+      2.12,
+      6.59,
+      1.6
+     ],
+     [
+      2.12,
+      5.7,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 120,
+   "small": "bed2-1_4k.jpg",
+   "large": "bed2-1_8k.jpg"
+  }
+ ],
+ "packs": true
+}

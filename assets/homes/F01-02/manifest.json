@@ -1,0 +1,122 @@
+{
+ "home": "F01-02",
+ "entry": "living-1",
+ "name": "1 BHK",
+ "plan": "plan_F01-02.svg",
+ "origin": [
+  0,
+  8.75
+ ],
+ "ceiling": 2.7,
+ "data": "F01-02",
+ "viewpoints": [
+  {
+   "id": "living-1",
+   "room": "Living and dining",
+   "x": 3.943,
+   "y": 3.968,
+   "z": 1.6,
+   "links": [
+    "kitchen-1",
+    "bed-1",
+    "bath-1",
+    "balcony-1"
+   ],
+   "via": {
+    "bath-1": [
+     [
+      2.64,
+      5.25,
+      1.6
+     ]
+    ],
+    "bed-1": [
+     [
+      3.415,
+      3.38,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 152,
+   "small": "living-1_4k.jpg",
+   "large": "living-1_8k.jpg",
+   "dusk": true
+  },
+  {
+   "id": "kitchen-1",
+   "room": "Kitchen",
+   "x": 1.658,
+   "y": 7.04,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "startYaw": 315,
+   "small": "kitchen-1_4k.jpg",
+   "large": "kitchen-1_8k.jpg",
+   "via": {}
+  },
+  {
+   "id": "bed-1",
+   "room": "Bedroom",
+   "x": 2.372,
+   "y": 2.985,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      3.415,
+      3.38,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 221,
+   "small": "bed-1_4k.jpg",
+   "large": "bed-1_8k.jpg",
+   "dusk": true
+  },
+  {
+   "id": "bath-1",
+   "room": "Bathroom",
+   "x": 1.593,
+   "y": 5.144,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "via": {
+    "living-1": [
+     [
+      2.64,
+      5.25,
+      1.6
+     ]
+    ]
+   },
+   "startYaw": 250,
+   "small": "bath-1_4k.jpg",
+   "large": "bath-1_8k.jpg"
+  },
+  {
+   "id": "balcony-1",
+   "room": "Balcony",
+   "x": 4.035,
+   "y": 0.782,
+   "z": 1.6,
+   "links": [
+    "living-1"
+   ],
+   "startYaw": 165,
+   "small": "balcony-1_4k.jpg",
+   "large": "balcony-1_8k.jpg",
+   "via": {},
+   "dusk": true
+  }
+ ],
+ "packs": true
+}
