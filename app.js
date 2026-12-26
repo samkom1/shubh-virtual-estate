@@ -18,7 +18,7 @@ function plate(f,sel,tap){
   const cut=fronts(f);return`<div class="plate">${on(f).map(([a,b,n],i)=>{const s=`top:${i<cut?56.25:0}%;height:43.75%;left:${(a+21)/42*100}%;width:${(b-a)/42*100}%`,c=`<b>${pad(i+1)}</b>${n} BHK`,st=status(f,i+1),free=st==='Available';return tap?`<button class="bay${i+1===sel?' on':''}${free?'':' taken'}" data-go="u${i+1}" aria-pressed="${i+1===sel}" aria-label="Flat ${i+1}, ${n} BHK, ${st}" style="${s}">${c}${free?'':`<small>${st}</small>`}</button>`:`<div class="bay${i+1===sel?' on':''}" style="${s}">${c}</div>`}).join('')}<div class="core" style="left:${f<8?34.524:34.524}%;width:16.667%;height:43.75%">Lifts</div><div class="hall" style="top:43.75%;height:12.5%">Corridor</div></div>`;
 }
 const front='<div class="front"><span>This side faces the front</span><span>42 m wide</span></div>';
-const viewer=createPlanViewer(q('#viewer'),{base:'assets/plans/',walkable:ready,onWalk:(h,v)=>room(h,v)});
+const viewer=createPlanViewer(q('#viewer'),{base:'assets/plans/',walkable:ready,onWalk:(h,v)=>room(h.startsWith('PH')?'PH':h,v)});
 const offer=id=>(ready[id]?`<button class="primary" data-go="in-${id}">Walk inside</button><button class="link" data-go="enquire-${id}">${ask(id)}</button>`:`<button class="primary" data-go="enquire-${id}">${ask(id)}</button>`),paper=id=>`<button class="link plain" data-go="brochure-${id}">Download brochure</button><button class="link plain" data-save="${id}">Save</button>`;
 function home(id,at){ // at: the flat the visitor came from, when the plan of a similar one is shown
   const h=HOMES.find(x=>x.id===id),f=at?.f??h.f,u=at?.u??h.u,c=h.u?code(f,u):id;qa('#rows button').forEach(b=>{const s=b.dataset.go==='h-'+id;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});const shown=viewer.show(id);
