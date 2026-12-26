@@ -222,10 +222,11 @@ function arrived(h,v){
   try{history.replaceState(null,'',`#/home/${h}/${v}`)}catch{}mood();step();if(host.going===v)return;named();
   const say=TELLS[h],entry=Object.values(ready[h]??{})[0]===v;if(SCENES[h]?.[0].at===v){const begin=()=>{if(over!=='room'||flat!==h||stop!==v||met.has(say))return;lift.state==='shut'&&!journey.busy?scenes(h):setTimeout(begin,200)};if(!met.has(say))setTimeout(begin,900);return}if(!entry||SCENES[h])part();else if(!met.has(say)){const begin=()=>over==='room'&&flat===h&&stop===v&&(journey.busy?setTimeout(begin,200):meet(say));setTimeout(begin,1400)}
 }
-async function scenes(h){met.add(TELLS[h]);guide.hide();if(tour.state.auto)return;chosen(await host.play(tour,q('.tour'),SCENES[h]))}
+let hello=null;const unmet=()=>{const h=hello?.h;hello=null;if(h&&!(host.state.scene===SCENES[h].length-1&&q('.stage-choices:not([hidden])')))met.delete(TELLS[h])}; // hello: the first welcome film of a home, while it runs. Who leaves the home before its end gets it again the next time
+async function scenes(h){const mine=met.has(TELLS[h])?null:{h};met.add(TELLS[h]);guide.hide();if(tour.state.auto)return;hello=mine;const got=await host.play(tour,q('.tour'),SCENES[h]);if(hello===mine)hello=null;chosen(got)}
 async function room(h='F01-05',v,yaw,swap){
   if(!ready[h]){home(HOMES.some(x=>x.id===h)?h:'F01-05');to('homes',true);return url('#/homes',swap)}
-  let door=null;if(over!=='room'){const from=arriving||lift.state!=='shut'||h==='LOBBY'&&near?null:gate(h),behind=over==='plan'?planBox:null;journey.finish();stop='';part();show(roomBox,'room');door=journey.toRoom(from,behind);if(door)sound.cue('door')}if(!location.hash.startsWith('#/home/'+h))url('#/home/'+h,swap);
+  if(over==='room'&&flat!==h)unmet();let door=null;if(over!=='room'){const from=arriving||lift.state!=='shut'||h==='LOBBY'&&near?null:gate(h),behind=over==='plan'?planBox:null;journey.finish();stop='';part();show(roomBox,'room');door=journey.toRoom(from,behind);if(door)sound.cue('door')}if(!location.hash.startsWith('#/home/'+h))url('#/home/'+h,swap);
   const box=q('#walk');if(!tour)box.classList.add('opening');
   try{
     if(!tour){const make=(await import('./tour.js')).createTour;tour??=make(box,{budget:()=>(memory()-(film?.state().memory??0))*1e6,homes:'assets/homes/',plans:'assets/plans/',fastOf:(h,v)=>WALLS[h+'/'+v],onArrive:arrived,onLeave:leave,onLift:()=>{part();pitch.hold(true,'lift');lift.open()},onLook:(h,v,y)=>{if(over==='room')try{history.replaceState(null,'',`#/home/${h}/${v}/${y}`)}catch{}}});
@@ -240,7 +241,7 @@ async function swing(h,v){ // turn gently to the best view of the room she talks
   const from=tour.state.yaw,by=((to-from+180)%360+360)%360-180,s=performance.now(),ms=calm?0:Math.max(500,Math.abs(by)*11);
   await new Promise(done=>{const f=n=>{const k=ms?Math.min(1,(n-s)/ms):1;tour.face(from+by*k*k*(3-2*k));k<1&&over==='room'&&stop===v?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
 }
-const shut=()=>{part();host.free();chat.close({focus:false});pitch.hide();tour?.close();document.body.append(q('.guide'),ask$,pitch$)},leave=quiet=>{const from=over,at=openFloor;if(quiet===true)journey.finish();const pic=quiet!==true&&from==='room'?quiet?.getContext?quiet:tour?.still?.():null;if(from==='room')shut();show(null,null);if(quiet!==true){if(from==='plan'){if(there())journey.fromPlan(at)}else if(from==='room'&&!journey.fromRoom(pic,there()?{floor:flat==='LOBBY'?0:HOMES.find(h=>h.id===flat)?.f||19}:{rect:flat==='PH'&&lit('#penthouse',' img')||lit('#where')}))journey.finish();if(quiet!=='back')url(under)}};
+const shut=()=>{unmet();part();host.free();chat.close({focus:false});pitch.hide();tour?.close();document.body.append(q('.guide'),ask$,pitch$)},leave=quiet=>{const from=over,at=openFloor;if(quiet===true)journey.finish();const pic=quiet!==true&&from==='room'?quiet?.getContext?quiet:tour?.still?.():null;if(from==='room')shut();show(null,null);if(quiet!==true){if(from==='plan'){if(there())journey.fromPlan(at)}else if(from==='room'&&!journey.fromRoom(pic,there()?{floor:flat==='LOBBY'?0:HOMES.find(h=>h.id===flat)?.f||19}:{rect:flat==='PH'&&lit('#penthouse',' img')||lit('#where')}))journey.finish();if(quiet!=='back')url(under)}};
 const lift=createLift(q('#lift'),{homes:HOMES.filter(h=>ready[h.id]).map(h=>({id:h.id,name:h.name,floor:h.f||19})),sound,onArrive:id=>{pitch.hold(false,'lift');return room(id)},onClose:()=>{pitch.hold(false,'lift');onScroll()}}); // the doors wait until the home is loaded
 function enquire(id){if(over)leave(true);if(id&&id!=='LOBBY'){enquiry.setQuestion('');enquiry.setHome(id)}to('enquire');url('#/enquire')}
 const enquiry=createEnquiry(q('form'),{settings,units,demo:demo?b=>addLead(b,Object.entries(been).map(([h,s])=>`${h==='LOBBY'?'Lobby':HOMES.find(x=>x.id===h)?.name}, ${s.size} of ${counts[h]??s.size} places`)):null,onSent:()=>pitch.sent()}),wa=q('#wa'),talk=()=>{wa.href=enquiry.whatsapp();wa.textContent='WhatsApp '+settings.contact.whatsapp+(isSampleNumber(settings.contact.whatsapp)?' (sample)':'')};talk();wa.addEventListener('pointerdown',talk);wa.addEventListener('focus',talk);
@@ -273,7 +274,7 @@ const AFTER={'F01-02':'F01-05','F01-05':'F14-02','F14-02':'PH'};let wasOn=false;
     ...(FROM[h]?[{go:`${h}|end`,name:n?`Next: ${n.name}`:'Leave your number',tag:`Film with ${host_()}`}]:[])]}})),
   onClose:picked=>{if(!picked&&wasOn&&over==='room'&&!host.playing)roundHere();wasOn=false},onPick:go=>void goPart(...go.split('|'))});
 async function goPart(h,v){
-  part();tour?.halt();pitch.hide();for(let n=0;n<60&&(touring||tour?.state.busy);n++)await new Promise(r=>setTimeout(r,80));if(over!=='room')return;
+  if(h!==flat)unmet();part();tour?.halt();pitch.hide();for(let n=0;n<60&&(touring||tour?.state.busy);n++)await new Promise(r=>setTimeout(r,80));if(over!=='room')return;
   const p=await way(h),at=p.findIndex(x=>x.id===v),films=WALKS[h]??[];
   if(v==='start'){delete been[h];for(const s of films)met.delete(s.clip);if(h==='LOBBY'){met.delete('staff');met.delete('fetch')}if(flat===h)return void scenes(h);met.delete(TELLS[h]);return void room(h)}
   met.add(TELLS[h]);if(passes(h,v))return void room(h,v); // only to look round
