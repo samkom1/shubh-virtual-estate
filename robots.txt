@@ -1,0 +1,5 @@
+# made by tools/make-pages.mjs
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://samkom1.github.io/shubh-virtual-estate/sitemap.xml

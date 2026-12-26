@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shubh Virtual Estate</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Watch a 20-floor residence build itself as you scroll, choose a floor, and walk through four homes and the lobby in 360 degrees. Demo project.">
+<meta name="claude:search" content="Interactive 3D property website for a demo residential tower. Scroll to watch a photoreal 20-floor glass building rise from empty land until its lights come on at dusk, turn it, pick a floor, read the floor plan, and walk through four furnished homes and the lobby in 360 degrees. Virtual tour, flat walkthrough, real estate, brochures, enquiry form.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://samkom1.github.io/shubh-virtual-estate/assets/art/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Shubh Virtual Estate"><meta property="og:description" content="Walk through your future home before it is built.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d1826'/><path d='M8 26V12l8-6v20M16 26V10l8 5v11' fill='none' stroke='%23e7cf9f' stroke-width='2'/></svg>">
+<link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="plan-viewer.css"><link rel="stylesheet" href="tour.css"><link rel="stylesheet" href="lift.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="enquiry.css"><link rel="stylesheet" href="ask.css"><link rel="stylesheet" href="pitch.css"><link rel="stylesheet" href="shortlist.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="who.css"><link rel="stylesheet" href="parts.css"></head><body>
+<header id="top"><a class="mark" href="#/" data-go="start" aria-label="Shubh Virtual Estate, back to the start"><svg width="30" height="40" viewBox="0 0 35 47" stroke="currentColor" fill="none" aria-hidden="true"><path d="M2 44V13L20 2V44L2 37M7 39V16L25 5V42L30 44V9L12 20V41M16 42V23L34 12V45"/></svg><span><b data-setting="project.short">Shubh</b><small data-setting="project.second">Virtual Estate</small></span></a>
+<nav aria-label="Main"><button data-go="tower" class="wide">Tower</button><button data-go="homes" class="wide">Homes</button><button data-go="inside" class="wide">Flat 05</button><button data-go="lobby" class="wide">Lobby</button><button data-go="project" class="wide">Project</button><button data-go="floors">Floors</button><button data-go="ask">Ask Meera</button><button data-go="mine" data-saved-link hidden>Saved<span data-saved-count></span></button><button class="hear" data-go="sound" aria-pressed="false">Sound: off</button><button data-go="enquire" class="outline">Enquire</button></nav></header>
+
+<main>
+<section id="film" aria-label="The tower building itself as you scroll"><div class="stick">
+  <img id="back" alt=""><canvas id="reel" aria-hidden="true"></canvas><div class="shade"></div>
+  <div id="says">
+    <div class="say on" data-from="0"><h1><span data-setting="project.short">Shubh</span><br><span data-setting="project.second">Virtual Estate</span></h1><p data-setting="project.tagline">Walk through your future home before it is built.</p><p class="hint"><i></i>Scroll to start building</p></div>
+    <div class="say" data-from=".055"><h2>It starts with land</h2><p>The earth opens, steel is laid and concrete is poured.</p></div>
+    <div class="say" data-from=".27"><h2>Floor by floor</h2><p>Columns and slabs climb around the lift core.</p></div>
+    <div class="say" data-from=".49"><h2>Homes find their place</h2><p>Each one arrives complete, with its balcony and glass.</p></div>
+    <div class="say" data-from=".76"><h2>Evening comes</h2><p>One by one, the lights come on.</p></div>
+    <div class="say" data-from=".965" id="stand"><h2>Twenty floors, ready to explore</h2><p id="standtext">Choose any floor on the tower to open its plan.</p><div class="actions"><button class="primary" data-go="inside-now">Step inside Flat 05</button><button class="link" data-go="lobby">Walk into the lobby</button></div></div>
+    <div class="say" data-from="1.03"></div>
+    <div class="say" data-from="1.9" id="lobbytalk"><h2>Come on in</h2><p>Meera or Rahul will show you round. Or take the lift by yourself.</p><div class="actions"><button class="primary" data-go="who">Take the tour</button><button class="link" data-go="lift">Take the lift</button></div></div>
+  </div>
+  <div id="stage-count" aria-hidden="true"><b></b><span></span></div>
+  <div id="tag" aria-hidden="true"><b></b><span></span></div>
+  <nav id="ladder" aria-label="Choose a floor"></nav>
+  <div id="turn" class="tools" role="group" aria-label="Look at the tower"><button class="circle" data-go="left" aria-label="Turn the tower left">←</button><span>Drag to turn</span><button class="circle" data-go="right" aria-label="Turn the tower right">→</button><i></i><button class="circle" data-go="farther" aria-label="Zoom out" disabled>−</button><button class="circle" data-go="closer" aria-label="Zoom in">+</button><button class="link plain" data-go="reset" disabled>Reset view</button></div>
+  <button id="skip" class="link" data-go="tower">Skip to the finished tower</button>
+</div></section>
+
+<section id="homes" aria-labelledby="homes-h"><div class="lead"><h2 id="homes-h">Four ways to live here</h2><p>Every home has a balcony or a terrace. Pick one, then choose a room to see its size.</p></div>
+  <div class="split"><div class="side"><div id="rows" role="tablist" aria-label="Homes"></div><div id="where"></div></div><div id="paper" class="paper" role="tabpanel"><div id="viewer"></div><div id="offer" class="actions"></div></div></div></section>
+
+<section id="inside" aria-labelledby="inside-h"><div class="stick"><div class="words"><h2 id="inside-h">The door is open</h2><p>Flat 05 is a 2 BHK on the first floor, furnished down to the books on the table.</p></div>
+  <div class="glow"></div><div class="door"><img src="assets/art/inside.webp" alt="Living room of Flat 05 in late afternoon sun: cream sofa, walnut chair, wide balcony doors with trees outside" loading="lazy"></div>
+  <div class="enter"><h2>Living room, Flat 05</h2><button class="primary" data-go="room">Look around in 360°</button></div></div></section>
+
+<section id="places"><figure id="penthouse"><img src="assets/rooms/penthouse-pool.webp" srcset="assets/rooms/penthouse-pool-s.webp 1200w, assets/rooms/penthouse-pool.webp 2400w" sizes="(max-width:1000px) 100vw, 67vw" width="2400" height="1350" alt="The pool on the terrace of the penthouse at dusk, with the city behind the glass" loading="lazy"><figcaption><h2>The penthouse has the sky to itself</h2><p>Two floors, one home, a pool on the terrace.</p><button class="link" data-go="enquire-PH">Ask about the penthouse</button></figcaption></figure></section>
+
+<section id="project" aria-labelledby="project-h"></section>
+
+<section id="enquire" aria-labelledby="enquire-h"><img src="assets/art/arrival.webp" alt="The entrance of the tower at dusk, seen across the pool" loading="lazy"><div class="panel"><h2 id="enquire-h">Ask about a home</h2><p data-setting="prices.text">Price on request</p>
+  <form><label>Name<input name="name" required pattern=".*[^ ].*" autocomplete="name"></label><label>Phone<input name="phone" type="tel" pattern="[+]?[0-9 ]{7,18}" title="7 to 18 digits" required autocomplete="tel"></label><div class="two"><label>Best time to call<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label><label>Home<select name="unit"></select></label></div>
+  <button class="primary">Send enquiry</button><p id="saved" role="status"></p></form>
+  <div class="contact"><a id="wa" target="_blank" rel="noopener">WhatsApp +91 00000 00000</a><a data-setting-link="studio.link" href="https://shubhstudios.com" target="_blank" rel="noopener">shubhstudios.com</a></div><p class="fine">This is a demo project. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p></div></section>
+</main>
+<footer><span data-setting="legal.disclaimer">Shubh Virtual Estate is a demo project. The design, areas and availability are samples.</span><nav aria-label="Homes"><a href="1-bhk/">1 BHK</a><a href="2-bhk/">2 BHK</a><a href="3-bhk-premium/">3 BHK Premium</a><a href="penthouse/">Penthouse</a></nav><span id="rera"></span><a data-setting-link="studio.link" href="https://shubhstudios.com" target="_blank" rel="noopener">Made by Shubh Studios</a></footer>
+
+<div id="plan" class="over" role="dialog" aria-modal="true" aria-label="Floor plan" hidden></div>
+<div id="room" class="over" hidden><div id="walk"></div></div>
+<dialog id="floors" aria-label="Choose a floor"></dialog>
+<div id="lift"></div>
+<div id="note" role="status"></div>
+<div id="ask" hidden></div>
+<div id="pitch" hidden></div>
+<dialog id="mine"></dialog>
+<dialog id="who"></dialog>
+<dialog id="parts"></dialog>
+<div id="wait" role="status"><b>Shubh Virtual Estate</b><progress max="1" value="0" aria-label="Loading"></progress></div>
+<noscript><style>#wait{display:none}.say:first-child{opacity:1}</style><p style="position:fixed;inset:auto 0 0;z-index:40;margin:0;padding:16px;max-width:none;background:#f3f0ea;color:#0d1826;text-align:center">This site needs JavaScript for the film, plans and 360 degree rooms.</p></noscript>
+<script type="module">import { createMotion } from './motion.js'; createMotion();</script>
+<script type="module" src="app.js" onerror="document.getElementById('wait').innerHTML='&lt;b&gt;Shubh Virtual Estate&lt;/b&gt;&lt;p&gt;Something did not load.&lt;/p&gt;&lt;button class=primary onclick=location.reload()&gt;Try again&lt;/button&gt;'"></script>
+</body></html>

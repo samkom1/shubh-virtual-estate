@@ -1,0 +1,366 @@
+{
+  "sample_data": true,
+  "note": "Everything about the project itself: stages, dates, shared spaces, materials, surroundings, builder. SAMPLE DATA for a demo project. For a real project write only what the builder has approved, then set sample_data to false. Leave a list empty and that part disappears from the page. Meera answers from this file too.",
+  "title": "What is being built, and when",
+  "text": "Twenty floors of homes around a quiet lobby, with a water garden at the entrance and a terrace for the penthouse at the top.",
+  "sampleText": "This is a demo project. The stage, dates, shared spaces, materials and distances below are examples.",
+  "completion": "December 2029",
+  "stages": [
+    {
+      "name": "Land",
+      "when": "Finished August 2026",
+      "state": "done",
+      "picture": "assets/project/land.webp",
+      "text": "The ground is cleared and marked out."
+    },
+    {
+      "name": "Foundation",
+      "when": "Being built now",
+      "state": "now",
+      "picture": "assets/project/foundation.webp",
+      "text": "The pit is dug, the base is poured, and steel stands ready for the columns."
+    },
+    {
+      "name": "Structure",
+      "when": "2027",
+      "state": "next",
+      "picture": "assets/project/structure.webp",
+      "text": "Columns and slabs rise floor by floor around the lift core."
+    },
+    {
+      "name": "Outside",
+      "when": "2028",
+      "state": "next",
+      "picture": "assets/project/outside.webp",
+      "text": "Glass, balconies and the roof close the building."
+    },
+    {
+      "name": "Inside",
+      "when": "2029",
+      "state": "next",
+      "picture": "assets/rooms/2bhk-living.webp",
+      "text": "Kitchens, bathrooms, floors and lights are fitted."
+    },
+    {
+      "name": "Keys",
+      "when": "December 2029",
+      "state": "next",
+      "picture": "assets/project/ready.webp",
+      "text": "The homes are handed over."
+    }
+  ],
+  "shared": [
+    {
+      "name": "Reception and lobby",
+      "text": "At the entrance, on the ground floor",
+      "shown": true
+    },
+    {
+      "name": "Residents' lounge",
+      "text": "Sofas and a long window beside the lobby",
+      "shown": true
+    },
+    {
+      "name": "Water garden",
+      "text": "Pools and trees in front of the tower",
+      "shown": true
+    },
+    {
+      "name": "Covered parking",
+      "text": "Below the building",
+      "shown": false
+    },
+    {
+      "name": "Gym",
+      "text": "For residents",
+      "shown": false
+    },
+    {
+      "name": "Children's play area",
+      "text": "In the garden",
+      "shown": false
+    },
+    {
+      "name": "Power backup",
+      "text": "For lifts and shared lights",
+      "shown": false
+    },
+    {
+      "name": "Security",
+      "text": "Day and night, with cameras at the entrances",
+      "shown": false
+    }
+  ],
+  "specs": [
+    {
+      "name": "Structure",
+      "text": "Reinforced concrete frame"
+    },
+    {
+      "name": "Floors",
+      "text": "Wood finish or large tiles, by room"
+    },
+    {
+      "name": "Windows",
+      "text": "Full-height sliding glass to the balcony"
+    },
+    {
+      "name": "Kitchen",
+      "text": "Fitted cabinets with a stone worktop"
+    },
+    {
+      "name": "Bathrooms",
+      "text": "Tiled walls, glass shower screen"
+    },
+    {
+      "name": "Doors",
+      "text": "Wood veneer"
+    }
+  ],
+  "location": {
+    "title": "Around the tower",
+    "text": "The map shows a model of an invented neighbourhood. A real project shows its own streets here.",
+    "address": "",
+    "mapLink": "",
+    "landmarks": [
+      {
+        "name": "Lake park",
+        "distance": "300 m",
+        "time": "4 min walk",
+        "at": [
+          205,
+          150
+        ],
+        "way": [
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            210
+          ],
+          [
+            255,
+            210
+          ],
+          [
+            205,
+            150
+          ]
+        ],
+        "spot": [
+          0.2562,
+          0.3131
+        ],
+        "path": [
+          [
+            0.5,
+            0.436
+          ],
+          [
+            0.5,
+            0.415
+          ],
+          [
+            0.3187,
+            0.415
+          ],
+          [
+            0.2562,
+            0.3131
+          ]
+        ]
+      },
+      {
+        "name": "Market street",
+        "distance": "450 m",
+        "time": "6 min walk",
+        "at": [
+          560,
+          380
+        ],
+        "way": [
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            380
+          ],
+          [
+            560,
+            380
+          ]
+        ],
+        "spot": [
+          0.7,
+          0.7039
+        ],
+        "path": [
+          [
+            0.5,
+            0.624
+          ],
+          [
+            0.5,
+            0.7039
+          ],
+          [
+            0.7,
+            0.7039
+          ]
+        ]
+      },
+      {
+        "name": "Metro station",
+        "distance": "600 m",
+        "time": "8 min walk",
+        "at": [
+          620,
+          210
+        ],
+        "way": [
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            210
+          ],
+          [
+            620,
+            210
+          ]
+        ],
+        "spot": [
+          0.775,
+          0.415
+        ],
+        "path": [
+          [
+            0.5,
+            0.436
+          ],
+          [
+            0.5,
+            0.415
+          ],
+          [
+            0.775,
+            0.415
+          ]
+        ]
+      },
+      {
+        "name": "School",
+        "distance": "1.2 km",
+        "time": "4 min by car",
+        "at": [
+          180,
+          440
+        ],
+        "way": [
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            380
+          ],
+          [
+            180,
+            380
+          ],
+          [
+            180,
+            440
+          ]
+        ],
+        "spot": [
+          0.225,
+          0.8059
+        ],
+        "path": [
+          [
+            0.5,
+            0.624
+          ],
+          [
+            0.5,
+            0.7039
+          ],
+          [
+            0.225,
+            0.7039
+          ],
+          [
+            0.225,
+            0.8059
+          ]
+        ]
+      },
+      {
+        "name": "Hospital",
+        "distance": "2.4 km",
+        "time": "8 min by car",
+        "at": [
+          700,
+          80
+        ],
+        "way": [
+          [
+            400,
+            290
+          ],
+          [
+            400,
+            210
+          ],
+          [
+            700,
+            210
+          ],
+          [
+            700,
+            80
+          ]
+        ],
+        "spot": [
+          0.875,
+          0.1941
+        ],
+        "path": [
+          [
+            0.5,
+            0.436
+          ],
+          [
+            0.5,
+            0.415
+          ],
+          [
+            0.875,
+            0.415
+          ],
+          [
+            0.875,
+            0.1941
+          ]
+        ]
+      }
+    ],
+    "picture": "assets/project/map.webp",
+    "pictureNote": "The picture is 3:2. spot and path are places in it, from 0 to 1 across and down. Without a picture the page draws a simple map from at and way."
+  },
+  "builder": {
+    "title": "The builder",
+    "name": "",
+    "text": "This is the place where a builder introduces the company: how long it has been building, which projects are finished, and who picks up the phone. Shubh Studios made this demo.",
+    "link": "",
+    "projects": []
+  }
+}

@@ -1,0 +1,80 @@
+/* The lift. Everything is drawn: brushed bronze, travertine, light. */
+.lift{--l-ink:var(--night,#0d1826);--l-paper:var(--ivory,#f3f0ea);--l-warm:#ffdcab;--glow:.4;
+  --l-brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='900'%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42 .0016' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='300' height='900' filter='url(%23b)'/%3E%3C/svg%3E");
+  --l-vein:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0014 .021' numOctaves='6' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .25 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='1200' height='900' filter='url(%23s)'/%3E%3C/svg%3E");
+  position:absolute;inset:0;z-index:5;overflow:hidden;color:var(--l-paper);font:15px/1.45 var(--sans,Manrope,system-ui,sans-serif);user-select:none;-webkit-user-select:none}
+.lift *{box-sizing:border-box}
+.lift[hidden],.lift [hidden]{display:none!important}
+.lift h2,.lift p{margin:0}
+.lift button{font:500 15px var(--sans,Manrope,system-ui,sans-serif);color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;min-height:44px}
+.lift :focus-visible{outline:2px solid var(--glow-ring,#ffc98a);outline-offset:4px}
+.lift h2:focus{outline:none}
+
+/* ---- the cabin, seen from inside, facing the doors */
+.lift-cabin,.lift-plain,.lift-skip{visibility:hidden}
+.lift[data-mode=ride]:not(.lift-calm) .lift-cabin,.lift[data-mode=ride] .lift-skip,.lift-calm[data-mode=ride] .lift-plain{visibility:visible}
+.lift[data-mode=ride] .lift-wall{display:none}
+.lift-cabin{--w:min(66vw,118vh);--h:80vh;--side:calc((100vw - var(--w))/2);position:absolute;inset:-14px;opacity:0;transition:opacity .28s;will-change:transform;transform-origin:50% 56%}
+.lift-seen .lift-cabin{opacity:1}
+.lift-through .lift-cabin{transition:none}
+.lift-closed{background:#0b0806}
+/* stone with the opening cut out of it */
+.lift-stone{position:absolute;inset:0;background:var(--l-vein) 0 0/1500px 1100px,linear-gradient(90deg,#00000059,transparent 22%,transparent 78%,#00000059),linear-gradient(#cdbfa9,#b8a88f 60%,#95856c);
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% - var(--w)/2) calc(100% - var(--h) - 6vh),calc(50% + var(--w)/2) calc(100% - var(--h) - 6vh),calc(50% + var(--w)/2) calc(100% - 6vh),calc(50% - var(--w)/2) calc(100% - 6vh),calc(50% - var(--w)/2) calc(100% - var(--h) - 6vh))}
+.lift-stone:after{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0,#fff2dc4d,transparent),linear-gradient(transparent 62%,#1a120a99);mix-blend-mode:soft-light}
+.lift-frame{--open:0;position:absolute;left:calc(50% - var(--w)/2);width:var(--w);height:var(--h);bottom:6vh;overflow:hidden}
+.lift-frame:before{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;border:solid #7d5f3d;border-width:14px 14px 0;border-image:linear-gradient(90deg,#4b3620,#c9a066 12%,#8c6a42 50%,#c9a066 88%,#4b3620) 1;box-shadow:inset 0 26px 50px -20px #000000b3}
+.lift-door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:
+  repeating-linear-gradient(90deg,#1f130900 0 calc(16.666% - 9px),#1f13098c calc(16.666% - 6px),#1f1309cc calc(16.666% - 5px) calc(16.666% - 4px),#f0c88e calc(16.666% - 4px) calc(16.666% - 2px),#8c6538 calc(16.666% - 2px) calc(16.666% - 1px),#1f130966 calc(16.666% - 1px) 16.666%),
+  linear-gradient(90deg,#ffd9a000,#ffd9a030 46%,#ffd9a000 92%),var(--l-brush) 0 0/300px 100%,linear-gradient(#3f2c19,#6f5232 24%,#634829 56%,#33230f)}
+.lift-right{background-position:0 0,0 0,140px 0,0 0}
+.lift-left{left:0;transform:translateX(calc(var(--open)*-100%))}
+.lift-right{right:0;transform:translateX(calc(var(--open)*100%))}
+/* light from the gap on the edge of each door */
+.lift-door i{position:absolute;top:0;bottom:0;width:26%;opacity:var(--glow);background:linear-gradient(90deg,transparent,#ffcf8f66);transition:opacity .4s}
+.lift-left i{right:0}.lift-right i{left:0;transform:scaleX(-1)}
+.lift-gap{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;overflow:hidden;background:#120b05;opacity:calc(1 - min(1,var(--open)*30));z-index:3;box-shadow:0 0 16px 2px #ffcb8640}
+/* the light of each floor, going down as the cabin goes up. --blur stretches it at speed */
+.lift-gap i{--at:0;--blur:0;position:absolute;left:0;right:0;top:-100%;height:300%;background:repeating-linear-gradient(#ffdcab00 0 calc(33.333%*(.30 - .30*var(--blur))),#ffdcab calc(33.333%*(.48 - .16*var(--blur))),#fff3dd 16.667%,#ffdcab calc(33.333%*(.52 + .16*var(--blur))),#ffdcab00 calc(33.333%*(.70 + .30*var(--blur))),#ffdcab00 33.333%);transform:translateY(calc((var(--at) - .5)*33.333%));filter:brightness(calc(1 - .25*var(--blur)))}
+.lift-gap i:after{content:'';position:absolute;inset:0;background:#ffdcab;opacity:calc(var(--blur)*.55)}
+.lift-head{position:absolute;left:50%;top:calc((100% - var(--h) - 6vh)/2 + 2px);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:14px;min-width:132px;height:min(9vh,78px);padding:0 24px;background:linear-gradient(#0a0704,#17100a);border:1px solid #a9834f;box-shadow:0 0 0 5px #6d5236,0 0 0 6px #c9a066,0 6px 24px #0000004d}
+.lift-number{font:400 min(6.4vh,54px)/1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 20;font-variant-numeric:lining-nums tabular-nums;color:var(--l-warm);text-shadow:0 0 18px #ffb86a80;min-width:1.15em;text-align:center}
+.lift-up{width:0;height:0;border:7px solid transparent;border-bottom:11px solid var(--l-warm);border-top:0;opacity:.35;transition:opacity .5s}
+.lift-go .lift-up{animation:lift-up 1.4s ease-in-out infinite}
+@keyframes lift-up{50%{opacity:1}}
+.lift-lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 34% at 50% 0,#ffe2b338,transparent),radial-gradient(90% 90% at 50% 46%,transparent 58%,#0a060373)}
+.lift .lift-skip{position:absolute;right:var(--pad,clamp(20px,4.5vw,96px));bottom:26px;padding:0 22px;border:1px solid #f3f0ea80;background:#0d1826a6;opacity:0;transition:opacity .5s .5s,color .2s}
+.lift-seen .lift-skip{opacity:1}.lift .lift-skip:hover{color:#ffc98a}
+.lift-through .lift-skip{opacity:0;transition:opacity .2s}
+
+/* ---- reduced motion: a quiet card with the floor */
+.lift-plain{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:var(--l-ink);opacity:0;transition:opacity .3s}
+.lift-seen .lift-plain{opacity:1}
+.lift-plain b{font:400 clamp(120px,20vh,220px)/1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 20;color:var(--l-warm);font-variant-numeric:lining-nums}
+.lift-plain span{font-size:18px}
+
+/* ---- the panel */
+.lift-wall{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:24px;background:#0d1826b8;opacity:0;transition:opacity .3s}
+.lift-seen .lift-wall{opacity:1}
+.lift-panel{position:relative;width:min(452px,100%);padding:26px;background:var(--l-vein) 0 0/900px 700px,linear-gradient(#cdbfa9,#a8987f);box-shadow:inset 0 0 0 1px #e6dac4,0 40px 90px 30px #0000008c;transform:translateY(14px);transition:transform .6s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.lift-seen .lift-panel{transform:none}
+.lift-plate{position:relative;padding:34px 38px 18px;background:linear-gradient(100deg,#ffe0ae2b,transparent 32%,transparent 60%,#ffe0ae21),var(--l-brush) 0 0/300px 900px,linear-gradient(#7a5a36,#5f4629 45%,#4c3820);box-shadow:0 0 0 1px #2c1e10,0 0 0 2px #d3aa70,0 3px 14px 3px #00000073}
+.lift-screw{position:absolute;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#e2bd86,#5b4329);box-shadow:0 1px 1px #0000008c,inset 0 0 0 .5px #3a2914}
+.lift-screw:nth-of-type(1){left:12px;top:12px}.lift-screw:nth-of-type(2){right:12px;top:12px}.lift-screw:nth-of-type(3){left:12px;bottom:12px}.lift-screw:nth-of-type(4){right:12px;bottom:12px}
+.lift-screw:after{content:'';position:absolute;left:1.5px;right:1.5px;top:4px;height:1px;background:#2c1e10;transform:rotate(38deg)}
+.lift-display{display:flex;align-items:center;justify-content:center;gap:12px;height:74px;background:linear-gradient(#0a0704,#17100a);border:1px solid #a9834f;box-shadow:inset 0 2px 14px #000}
+.lift-display b{font:400 44px/1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 20;color:var(--l-warm);text-shadow:0 0 18px #ffb86a80}
+.lift-panel h2{margin:22px 0 8px;font:500 15px/1.4 var(--sans,Manrope,system-ui,sans-serif);letter-spacing:0;color:#fbeed8}
+.lift-homes{display:flex;flex-direction:column}
+.lift .lift-home{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:0 18px;min-height:78px;text-align:left;border-top:1px solid #2c1e1066;box-shadow:inset 0 1px #ffe0ae26;color:#fdf3e2;transition:color .2s}
+.lift-home b{font:400 25px/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 16;letter-spacing:-.01em}
+.lift-home span{font-size:14px;color:#f0dfc4}
+.lift-key{display:grid;place-content:center;width:56px;height:56px;border-radius:50%;font:500 19px/1 var(--sans,Manrope,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums;color:#3a2914;background:radial-gradient(circle at 36% 28%,#f6dcae,#c79c61 48%,#8f6b40);box-shadow:0 0 0 3px #4a3520,0 0 0 4px #d9b27a,0 3px 8px 3px #00000059;transition:box-shadow .3s,color .3s,transform .15s}
+.lift-home:hover .lift-key,.lift-home:focus-visible .lift-key{box-shadow:0 0 0 3px #4a3520,0 0 0 5px #ffd79c,0 0 22px 5px #ffbe7066}
+.lift-lit .lift-key{color:#7a3d06;transform:scale(.96);background:radial-gradient(circle at 50% 45%,#fff4dc,#ffd796 55%,#c79c61);box-shadow:0 0 0 3px #4a3520,0 0 0 5px #ffe3b4,0 0 34px 10px #ffbe7099}
+.lift .lift-stay{display:block;width:100%;margin-top:6px;border-top:1px solid #2c1e1066;box-shadow:inset 0 1px #ffe0ae26;color:#fbeed8;transition:color .2s}
+.lift .lift-stay:hover{color:#ffd79c}
+.lift .lift-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:760px){.lift-panel{padding:20px}.lift-plate{padding:26px 34px 10px}.lift-display{height:58px}.lift-display b{font-size:36px}.lift .lift-home{min-height:68px}.lift-key{width:48px;height:48px}.lift-panel h2{margin:14px 0 4px}}
+@media(max-width:800px){.lift-cabin{--w:86vw}}
+@media(prefers-reduced-motion:reduce){.lift,.lift *,.lift *:before,.lift *:after{animation:none!important;transition:none!important}.lift .lift-plain{transition:opacity .3s!important}}

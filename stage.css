@@ -1,0 +1,33 @@
+/* Meera inside the rooms. The film lies exactly on the 360 view. */
+.stage{position:absolute;inset:0;z-index:4;pointer-events:none;color:var(--ivory,#f3f0ea);font:16px/1.45 var(--sans,Manrope,system-ui,sans-serif)}
+.stage[hidden],.stage [hidden]{display:none!important}
+.stage-film,.stage-film video{position:absolute;inset:0;width:100%;height:100%}
+.stage-film video{object-fit:cover;opacity:0;transition:opacity .34s linear}.stage-film video.stage-on{opacity:1}
+.stage:before{content:'';position:absolute;inset:auto 0 0;height:34%;z-index:1;background:linear-gradient(transparent 55%,#07132280),radial-gradient(58% 96% at 0 100%,#071322cc,transparent);opacity:0;transition:opacity .45s}.stage-in:before{opacity:1}
+.stage-card{z-index:2;position:absolute;left:var(--pad,clamp(20px,4.5vw,96px));bottom:38px;transform:translateY(14px);width:min(520px,calc(100vw - 40px));opacity:0;transition:opacity .4s,transform .5s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.stage-in .stage-card{opacity:1;transform:none}
+.stage-wait .stage-card,.stage-wait:before{opacity:0!important}.stage-wait .stage-card{visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.stage p{margin:0;max-width:none}.stage-line{display:inline-block;min-height:46px;padding:9px 20px;font-size:22px;background:#0d1826d9;opacity:0}.stage-line.stage-on{opacity:1;transition:opacity .25s}
+.stage-all{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stage-tools{display:flex;gap:12px;margin-top:14px}
+.stage button{pointer-events:auto;min-height:46px;padding:0 22px;font:600 15px var(--sans,Manrope,system-ui,sans-serif);color:var(--ivory,#f3f0ea);background:#0d1826cc;border:1px solid #f3f0ea66;border-radius:0;cursor:pointer;transition:border-color .2s,color .2s}
+.stage .stage-sound{background:var(--ivory,#f3f0ea);color:var(--night,#0d1826);border-color:var(--ivory,#f3f0ea)}.stage button:hover{border-color:var(--glow,#ffc98a);color:var(--glow,#ffc98a)}.stage .stage-sound:hover{background:#e7cf9f;color:var(--night,#0d1826)}
+.stage :focus-visible{outline:2px solid var(--glow,#ffc98a);outline-offset:3px}
+.tour>.tour-top,.tour>.tour-low,.tour>.tour-plan,.tour>.tour-spots,.tour>.tour-shade{transition:opacity .45s,visibility .45s}
+.tour.staged>.tour-top,.tour.staged>.tour-low,.tour.staged>.tour-plan,.tour.staged>.tour-spots,.tour.staged>.tour-shade{opacity:0;visibility:hidden}
+/* the buttons that come when she says it */
+.stage-choices{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--ease,cubic-bezier(.2,.7,.2,1))}.stage-asks .stage-choices{opacity:1;transform:none}
+.stage .stage-choices button{min-height:56px;padding:0 28px;font-size:17px}.stage .stage-choices .stage-main{background:var(--ivory,#f3f0ea);color:var(--night,#0d1826);border-color:var(--ivory,#f3f0ea);animation:stage-call 2.2s .5s ease-in-out infinite}.stage .stage-choices .stage-main:hover{background:#e7cf9f;color:var(--night,#0d1826)}
+.stage-choices:not([hidden])~.stage-tools .stage-skip{display:none}@keyframes stage-call{50%{box-shadow:0 0 0 7px #ffc98a38,0 0 34px #ffc98a59}}
+/* the tour bar: where one is, and what comes next */
+.tour .tour-guide{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;width:max-content;max-width:100%;margin-bottom:20px;padding:12px 14px 12px 18px;background:#0d1826d9;pointer-events:auto;text-shadow:none;font-size:15px}.tour-guide:empty{display:none!important}
+.tour-guide span{font-variant-numeric:tabular-nums}.tour-guide div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.tour .tour-guide button{min-height:40px;font-weight:600;font-size:15px;color:var(--ivory,#f3f0ea)}.tour .tour-guide button:hover{color:var(--glow,#ffc98a)}
+.tour .tour-guide .tour-main{padding:0 20px;background:var(--ivory,#f3f0ea);color:var(--night,#0d1826)}.tour .tour-guide .tour-main:hover{background:#e7cf9f;color:var(--night,#0d1826)}
+.tour-way{display:flex;gap:4px;flex:0 0 100%;height:3px}.tour-way u{flex:1;min-width:14px;background:#f3f0ea38;text-decoration:none}.tour-way .on{background:var(--brass,#c9a45c)}.tour-way .now{background:linear-gradient(90deg,var(--ivory,#f3f0ea),#f3f0ea66);animation:tour-now 1.6s ease-in-out infinite}@keyframes tour-now{50%{opacity:.45}}
+.tour:has(#pitch.pitch-in:not(.pitch-parked)) .tour-guide{display:none}.tour .tour-round{display:none}
+.tour-tools button{white-space:nowrap}@media(max-width:1100px){.tour-top{align-items:flex-start!important}.tour-tools{flex-wrap:wrap;justify-content:flex-end;gap:4px 18px!important}.tour-zoom{display:none!important}}
+/* on the scroll film of the start page: she stands over the last picture, the words of the page wait */
+.stick .stage-film video{transition-duration:.7s}.stick>.say,.stick>#says,.stick>.shade{transition-property:opacity,transform,visibility}
+.stick .stage:after{content:'';position:absolute;inset:0 0 auto;height:26%;z-index:1;background:linear-gradient(#071322e0,#07132299 45%,transparent);opacity:0;transition:opacity .45s}.stick .stage-in:after{opacity:1}
+.stick.staged #says,.stick.staged>.say,.stick.staged>#stage-count,.stick.staged>#skip{opacity:0!important;visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){.stage *,.tour>*{transition:none!important}}

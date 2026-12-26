@@ -1,0 +1,48 @@
+{
+  "project": {
+    "name": "Shubh Virtual Estate",
+    "short": "Shubh",
+    "second": "Virtual Estate",
+    "city": "Sample location, India",
+    "tagline": "Walk through your future home before it is built.",
+    "description": "Watch a 20-floor residence build itself as you scroll, choose a floor, and walk through four homes and the lobby in 360 degrees. Demo project.",
+    "website": ""
+  },
+  "contact": {
+    "phone": "+91 00000 00000",
+    "whatsapp": "+91 00000 00000",
+    "email": ""
+  },
+  "studio": {
+    "name": "Shubh Studios",
+    "link": "https://shubhstudios.com"
+  },
+  "legal": {
+    "company": "Shubh Studios",
+    "address": "",
+    "rera": "",
+    "reraWebsite": "",
+    "disclaimer": "This is a demo project. The design is proposed, the interiors are illustrative, and all areas, plans and availability are sample data.",
+    "keepEnquiries": "12 months"
+  },
+  "prices": {
+    "text": "Price on request"
+  },
+  "enquiry": {
+    "address": "/api/enquiry",
+    "waitSeconds": 15
+  },
+  "brochure": {
+    "picture": "assets/art/arrival.webp",
+    "pictureText": "The tower entrance at dusk"
+  },
+  "colours": {
+    "night": "#0d1826",
+    "deep": "#091220",
+    "ivory": "#f3f0ea",
+    "brass": "#c6a15b",
+    "glow": "#ffc98a",
+    "mute": "#c9ced3"
+  },
+  "demoDashboard": true
+}

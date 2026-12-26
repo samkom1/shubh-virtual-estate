@@ -1,0 +1,21 @@
+/* Ask Meera, lower right. The same colours as style.css, with the same values as fallbacks. */
+.ask{position:fixed;right:var(--pad,clamp(20px,4.5vw,96px));bottom:24px;z-index:30;width:min(430px,calc(100vw - 32px));height:min(660px,calc(100vh - 116px));display:flex;flex-direction:column;background:var(--night,#0d1826);color:var(--ivory,#f3f0ea);border-top:2px solid var(--brass,#c6a15b);box-shadow:0 24px 70px #04080f99;font:16px/1.5 var(--sans,Manrope,system-ui,sans-serif);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .35s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.ask *{box-sizing:border-box}.ask[hidden],.ask [hidden]{display:none!important}.ask.ask-in{opacity:1;transform:none}
+.ask p{margin:0;max-width:none}.ask button{font:500 15px var(--sans,Manrope,system-ui,sans-serif);cursor:pointer;border-radius:0}
+.ask :focus-visible{outline:2px solid var(--glow,#ffc98a);outline-offset:2px}.ask h2:focus{outline:none}
+.ask-head{display:flex;align-items:center;gap:14px;padding:14px 20px 14px;border-bottom:1px solid var(--hair,#f3f0ea38);flex:none}
+.ask-face{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#1d3450;position:relative}.ask-face img{position:absolute;left:50%;top:0;width:150%;max-width:none;transform:translateX(-50%)}
+.ask .ask-head h2{font:400 27px/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 14;letter-spacing:-.02em;margin:0}.ask-head p{font-size:14px;color:var(--mute,#c9ced3)}
+.ask .ask-close{margin-left:auto;color:var(--mute,#c9ced3);background:none;border:0;padding:0;min-height:44px}.ask .ask-close:hover{color:var(--glow,#ffc98a)}
+.ask-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px;scrollbar-color:#f3f0ea55 transparent}
+.ask-who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ask-you{align-self:flex-end;max-width:84%;background:#1d3450;padding:9px 15px;overflow-wrap:anywhere}
+.ask-her{align-self:flex-start;max-width:94%;overflow-wrap:anywhere}
+.ask .ask-go{display:block;margin-top:10px;min-height:44px;padding:8px 18px;color:inherit;background:none;border:1px solid #f3f0ea80;text-align:left;transition:border-color .2s,color .2s}.ask .ask-go:hover{border-color:var(--glow,#ffc98a);color:var(--glow,#ffc98a)}
+.ask table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}.ask th,.ask td{text-align:left;font-weight:500;padding:7px 10px 7px 0;border-top:1px solid var(--hair,#f3f0ea38);vertical-align:top}.ask tr:first-child th{border:0;font-weight:600}.ask tr:not(:first-child) th{color:var(--mute,#c9ced3)}
+.ask-ideas{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px;flex:none}.ask .ask-ideas button{min-height:40px;padding:6px 14px;font-size:14px;color:inherit;background:none;border:1px solid var(--hair,#f3f0ea38);text-align:left;transition:border-color .2s}.ask .ask-ideas button:hover{border-color:var(--glow,#ffc98a);color:var(--glow,#ffc98a)}
+.ask .ask-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin:0;padding:0 20px;flex:none}.ask .ask-form input{width:100%;min-height:50px;margin:0;color:inherit;background:#16263a;border:1px solid #f3f0ea30;border-right:0;border-radius:0;font:16px var(--sans,Manrope,system-ui,sans-serif);padding:10px 14px}.ask .ask-form input::placeholder{color:#a9b3be}
+.ask .ask-form .primary{min-height:50px;padding:0 22px;border:0;background:var(--ivory,#f3f0ea);color:var(--night,#0d1826);font-weight:600}.ask .ask-form .primary:hover{background:#e7cf9f}
+.ask-foot{font-size:13px;line-height:1.4;color:var(--mute,#c9ced3);padding:10px 20px 14px;flex:none}
+@media(max-width:640px){.ask{right:0;left:0;bottom:0;width:100%;height:min(86vh,660px);height:min(86dvh,660px)}}
+@media(prefers-reduced-motion:reduce){.ask,.ask *{transition:none!important}}

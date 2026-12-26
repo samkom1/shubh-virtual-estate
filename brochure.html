@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Brochure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="brochure.css">
+</head><body class="br-screen">
+<header class="br-bar"><p id="state" role="status">Preparing the brochure</p><div><button type="button" id="print" class="primary" disabled>Save as PDF or print</button><button type="button" id="close">Close</button></div></header>
+<main id="brochure"></main>
+<script type="module">
+import { brochurePage } from './brochure.js';
+brochurePage({ into: document.querySelector('#brochure'), state: document.querySelector('#state'), print: document.querySelector('#print'), close: document.querySelector('#close') });
+</script></body></html>

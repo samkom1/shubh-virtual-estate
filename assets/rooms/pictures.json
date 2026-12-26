@@ -1,0 +1,14 @@
+{
+  "note": "The pictures of each kind of home. Used by the home pages, the brochures and the pictures for WhatsApp. Every picture lies here twice: name.webp (2400 x 1350) and name-s.webp (1200 x 675). position: which part stays in view when the picture is cut, from the left and from the top.",
+  "outside": "Furniture and view are examples.",
+  "homes": [
+    { "home": "F01-02", "large": { "name": "1bhk-living", "text": "The living space of the 1 BHK, with its balcony", "position": "45% 55%" },
+      "more": [{ "name": "1bhk-dining", "text": "Kitchen, dining table and front door, all in one room", "position": "50% 60%" }, { "name": "lobby", "text": "The reception in the lobby", "position": "30% 45%" }] },
+    { "home": "F01-05", "large": { "name": "2bhk-living", "text": "The living room of the 2 BHK, with glass across its whole width", "position": "60% 55%" },
+      "more": [{ "name": "2bhk-window", "text": "The same room seen from the window, with the dining table and the kitchen behind", "position": "45% 60%" }, { "name": "lobby-lounge", "text": "The lounge in the lobby, beside the lifts", "position": "55% 60%" }] },
+    { "home": "F14-02", "large": { "name": "3bhk-living", "text": "The living space and the balcony of the 3 BHK Premium", "position": "50% 60%" },
+      "more": [{ "name": "3bhk-open", "text": "The living space, seen from the dining table", "position": "55% 60%" }, { "name": "lobby", "text": "The reception in the lobby", "position": "30% 45%" }] },
+    { "home": "PH", "large": { "name": "penthouse-pool", "text": "The pool on the terrace of the penthouse at dusk", "position": "72% 60%" },
+      "more": [{ "name": "penthouse-living", "text": "The double living room, with the family lounge above", "position": "55% 60%" }, { "name": "lobby-lounge", "text": "The lounge in the lobby, beside the lifts", "position": "55% 60%" }] }
+  ]
+}

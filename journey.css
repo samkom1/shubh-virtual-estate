@@ -1,0 +1,20 @@
+/* From the tower into a home. While .j-on is there, a journey is on its way; without it the page is as always. */
+.j-tower #film #says,.j-tower #film #tag,.j-tower #film #turn{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.j-tower .shade{opacity:0}.shade{transition:opacity .5s}
+.j-tower.j-away #film #ladder,.j-tower.j-away #top{opacity:0;pointer-events:none}#top{transition:background .4s,height .4s,opacity .35s}
+#plan.j-plan{animation:none;background:none;pointer-events:none;overflow:hidden;right:auto;width:100vw}
+#plan.j-plan .paper{background:none;position:relative;z-index:1}
+#plan.j-plan .plate{transform-origin:0 0;background:var(--ivory);will-change:transform;backface-visibility:visible}
+.j-paper{position:absolute;background:var(--ivory);opacity:0}
+.j-picture{background:#1b2a3f;position:fixed;z-index:19;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;will-change:transform}
+.j-door{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-events:none}
+.over.j-still{animation:none}        /* it is already there: do not fade in again */
+#plan.j-behind{animation:none;pointer-events:none;z-index:18;overflow:hidden;will-change:transform}
+#room .tour>:not(.tour-view){transition:opacity .45s,visibility .45s}.j-on #room .tour>:not(.tour-view,.tour-fail){opacity:0}      /* names and buttons come when one is inside */
+/* the flat that was chosen lights up */
+#plan button.bay.on:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 120% at 50% 50%,#ffc98acc,#ffb86a55 60%,transparent);opacity:0;animation:j-lamp .9s var(--ease)}
+@keyframes j-lamp{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#plan button.bay.on:before{content:none}}
+
+/* the room one comes from, behind the next door */
+.next-door{position:fixed;inset:0;width:100%;height:100%;z-index:19;object-fit:cover}

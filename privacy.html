@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How we use your details</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="kit.css">
+<style>
+main{max-width:820px;padding:20px var(--pad) 80px;margin:0 auto}h1{font-size:clamp(40px,4.6vw,72px);margin-bottom:22px}h2{font-size:29px;margin:44px 0 10px}p+p{margin-top:12px}p,li{max-width:66ch}ul{padding-left:20px;margin:0}li+li{margin-top:7px}#contact{margin:12px 0}
+.draft{border:1px solid var(--brass);padding:14px 20px;margin-bottom:34px;max-width:none}.draft b{color:var(--glow)}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--hair);font-weight:400}.table thead th{color:var(--mute);font-size:14px;border:0;padding-bottom:6px}
+.last{margin-top:44px;color:var(--mute);font-size:14px}
+</style></head><body>
+<header class="top"><a class="mark" href="index.html"><span><b data-setting="project.short">Shubh</b><small data-setting="project.second">Virtual Estate</small></span></a><a href="index.html">Back to the website</a></header>
+<main>
+<p class="draft"><b>Draft.</b> A lawyer must check this page before a real project uses it. This is a demo project, so please do not send real personal details.</p>
+<h1>How we use your details</h1>
+<p>This page is about the enquiry form of <span data-setting="project.name">Shubh Virtual Estate</span>. <span data-setting="legal.company">Shubh Studios</span> is responsible for the details you send with it.</p>
+
+<h2>What we collect, and why</h2>
+<table class="table"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody>
+<tr><td>Your name and phone number</td><td>To call or message you about your enquiry</td></tr>
+<tr><td>The home you chose, the best time to call, and the day on which you would like to visit</td><td>To answer the right question at the right time</td></tr>
+<tr><td>The time, the page you wrote from, and that you agreed</td><td>To show when and how you gave your permission</td></tr>
+<tr><td>Your internet address and phone number, turned into short codes</td><td>To stop repeated automatic sending. The codes are deleted after about 10 minutes</td></tr>
+</tbody></table>
+<p style="margin-top:16px">We do not ask for your income, identity documents or bank details. We do not use this form for advertising from other companies, and we do not sell your details.</p>
+
+<h2>Your permission</h2>
+<p>We only use your details because you ticked the box in the form. You can take this back at any time, as easily as you gave it. We then stop contacting you and delete your details, unless a law tells us to keep something.</p>
+
+<h2>Who sees them</h2>
+<ul><li>The sales team of this project.</li><li>The companies that run the website, the e-mail service and the spreadsheet for us. They work on our instructions, and their computers may be outside India. <b>[Draft: name these companies here.]</b></li><li>If you choose WhatsApp, your message goes through WhatsApp, under its own privacy rules.</li></ul>
+
+<h2>How long we keep them</h2>
+<p>For up to <span data-setting="legal.keepEnquiries">12 months</span> after your last contact with us. Then we delete them. If you buy a home, the sale papers have their own rules.</p>
+
+<h2>In your browser</h2>
+<p>While you fill in the form, a draft stays in your browser so that a lost connection does not cost you your text. It disappears when the enquiry is sent or you close the tab. This form sets no cookies.</p><p>Homes you save stay in your browser. We do not see them unless you send them with an enquiry. Until you close the tab, the site also remembers which homes Meera has suggested, so that she does not repeat herself.</p>
+
+<h2>See, correct or delete your details</h2>
+<p>Contact us and say what you want: a copy, a correction or deletion. Tell us the phone number you used, so that we can find your enquiry. We answer as soon as we can, and within 90 days at the latest.</p>
+<ul id="contact"></ul>
+<p>You can also name a person who may do this for you. If our answer does not help, you can complain to the Data Protection Board of India.</p>
+
+<h2>Children</h2>
+<p>This form is for adults. If you are under 18, please ask a parent or guardian to write to us.</p>
+<p class="last">Draft of 24 December 2026.</p>
+</main>
+<script type="module">
+import { loadSettings, applySettings, isSampleNumber, phoneLink } from './settings.js';
+const s = await loadSettings(); applySettings(s); document.title = `How we use your details, ${s.project.name}`;
+const list = document.querySelector('#contact'), row = (label, text, href) => { const li = document.createElement('li'); li.append(label + ': '); const e = document.createElement(href ? 'a' : 'span'); e.textContent = text; if (href) e.href = href; li.append(e); list.append(li); };
+row('Phone', s.contact.phone + (isSampleNumber(s.contact.phone) ? ' (sample number)' : ''), isSampleNumber(s.contact.phone) ? '' : phoneLink(s));
+if (s.contact.email) row('E-mail', s.contact.email, 'mailto:' + s.contact.email);
+if (s.legal.address) row('Address', s.legal.address);
+</script></body></html>

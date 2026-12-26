@@ -1,0 +1,18 @@
+/* Meera suggests a home: a calm card at the lower left, above the name of the room. The same colours as style.css. */
+.pitch{position:absolute;left:var(--pad,clamp(20px,4.5vw,96px));bottom:28px;z-index:6;width:min(430px,calc(100vw - 2*var(--pad,20px)));color:var(--ivory,#f3f0ea);font:16px/1.45 var(--sans,Manrope,system-ui,sans-serif);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease,cubic-bezier(.2,.7,.2,1));pointer-events:none}
+.pitch *{box-sizing:border-box}.pitch[hidden]{display:none!important}
+.pitch.pitch-in{opacity:1;transform:none;pointer-events:auto}.pitch.pitch-parked{opacity:0;pointer-events:none}
+.pitch-news{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pitch-card{background:var(--night,#0d1826);background:color-mix(in srgb,var(--night,#0d1826) 94%,transparent);border-top:2px solid var(--brass,#c6a15b);padding:20px 24px 18px;max-height:calc(100vh - 100px);overflow-y:auto}
+.pitch .pitch-card p{margin:0;max-width:none;text-shadow:none}
+.pitch-say{display:flex;gap:14px;align-items:flex-start}.pitch-face{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#1d3450;position:relative}.pitch-face img{position:absolute;left:50%;top:0;width:150%;max-width:none;transform:translateX(-50%)}
+.pitch .pitch-name{font:400 34px/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 16;letter-spacing:-.02em;margin:16px 0 0;outline:none}
+.pitch-facts{list-style:none;margin:10px 0 0;padding:0;font-weight:500;font-variant-numeric:tabular-nums}.pitch-facts li{padding:7px 0;border-top:1px solid var(--hair,#f3f0ea38)}.pitch-facts li:last-child{border-bottom:1px solid var(--hair,#f3f0ea38)}
+.pitch .pitch-card .pitch-free{margin-top:10px;font-size:14px;color:var(--mute,#c9ced3)}
+.pitch-buttons{display:flex;gap:24px;align-items:center;margin-top:16px}
+.pitch .pitch-yes{background:var(--ivory,#f3f0ea);color:var(--night,#0d1826);padding:0 24px;min-height:48px;font-weight:600}.pitch .pitch-yes:hover{background:#e7cf9f}
+.pitch .pitch-later{min-height:44px}.pitch .pitch-later:hover{color:var(--glow,#ffc98a)}
+.pitch :focus-visible{outline:2px solid var(--glow,#ffc98a);outline-offset:3px}
+@media(max-height:760px){.pitch-card{padding:16px 20px 14px}.pitch .pitch-name{font-size:28px;margin-top:10px}.pitch-facts li{padding:5px 0}.pitch-buttons{margin-top:10px}}
+@media(max-width:640px){.pitch{left:0;right:0;width:100%;bottom:0!important}}
+@media(prefers-reduced-motion:reduce){.pitch{transition:none}}

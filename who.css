@@ -1,0 +1,20 @@
+/* the choice of the presenter: who.js */
+dialog.who{--top:clamp(84px,13.5vh,150px);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--night);overflow:hidden;transition:opacity .4s}
+dialog.who[open]{animation:who-in .5s var(--ease)}
+@keyframes who-in{from{opacity:0}}
+.who h2{position:absolute;z-index:3;left:0;right:0;top:0;height:calc(var(--top) + 70px);padding:0 72px 70px;display:grid;place-items:center;text-align:center;font-size:clamp(30px,min(4vw,7vh),58px);background:linear-gradient(var(--night) calc(100% - 70px),#0d182600);pointer-events:none}
+.who-two{display:flex;height:100%}
+.who-one{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;text-align:left;color:var(--ivory);transition:flex-grow .7s var(--ease),filter .5s}
+.who-one+.who-one{border-left:1px solid var(--hair)}
+.who-one video{position:absolute;left:0;top:var(--top);width:100%;height:calc(100% - var(--top));object-fit:cover;object-position:50% 0;transition:transform .9s var(--ease)}
+.who-one::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(#0d182600,#0d1826b8 45%,#0d1826f5)}
+.who-text{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(20px,4vw,56px);display:grid;gap:8px;justify-items:start}
+.who-text b{font:400 clamp(40px,5.4vw,84px)/1 var(--serif);letter-spacing:-.03em}
+.who-text span{font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:var(--ivory);max-width:34ch}
+.who-text i{font-style:normal;font-weight:600;background:var(--ivory);color:var(--night);padding:0 26px;line-height:52px;margin-top:12px;transition:background .25s}
+.who-one:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+.who-close{position:absolute;z-index:4;right:clamp(10px,2vw,28px);top:clamp(10px,2vw,28px);width:48px;height:48px;font-size:30px;line-height:1}
+@media(hover:hover){.who-two:has(.who-one:hover) .who-one:not(:hover){filter:brightness(.5) saturate(.7)}.who-one:hover{flex-grow:1.35}.who-one:hover video{transform:scale(1.03)}.who-one:hover i{background:#e7cf9f}}
+.who-go{opacity:0}.who-go .who-one:not(.who-picked){filter:brightness(.35)}
+@media(max-aspect-ratio:4/5){.who-two{flex-direction:column}.who-one+.who-one{border-left:0;border-top:1px solid var(--hair)}dialog.who{--top:64px}.who h2{font-size:clamp(20px,6vw,30px);height:94px;padding:0 54px 30px;background:linear-gradient(var(--night) 64px,#0d182600)}.who-one+.who-one video{top:0;height:100%}.who-text{padding:18px 20px;gap:4px}.who-text b{font-size:38px}.who-text span{font-size:14px}.who-text i{line-height:44px;padding:0 20px;margin-top:6px}.who-one video{object-position:50% 6%}}
+@media(prefers-reduced-motion:reduce){dialog.who,.who *{animation:none!important;transition:none!important}}

@@ -1,0 +1,12 @@
+/* Adds to the form in style.css. */
+.enq .enq-error{display:block;margin-top:-10px;font-size:14px;line-height:1.45;color:#ffb59a}.enq .enq-error:empty{display:none}
+.enq [aria-invalid=true]{border-color:#ffb59a}
+.enq .enq-agree{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.5;color:var(--mute,#c9ced3);cursor:pointer}
+.enq .enq-agree input{width:22px;height:22px;min-height:0;margin:0;padding:0;accent-color:var(--brass,#c6a15b)}.enq .enq-agree a{color:var(--ivory,#f3f0ea)}
+.enq .enq-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enq .enq-say{margin:0;min-height:1.6em;max-width:none;font-size:15px;line-height:1.5}.enq .enq-say[data-kind=error]{color:#ffb59a}.enq .enq-say[data-kind=good]{color:var(--glow,#ffc98a)}
+.enq .enq-help{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;margin-top:-8px}
+.enq .enq-wa{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.enq .enq-wa:hover{color:var(--glow,#ffc98a)}.enq .enq-sample{font-size:13px;color:var(--mute,#c9ced3)}
+.enq-homes{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border:1px solid #f3f0ea30;padding:10px 14px;font-size:15px;line-height:1.5}.enq-homes button{min-height:24px;text-decoration:underline;text-underline-offset:4px;color:var(--mute,#c9ced3)}.enq-several .two{grid-template-columns:1fr}
+.enq fieldset.enq-wish{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.enq-wish legend{grid-column:1/-1;font-size:14px;color:var(--mute,#c9ced3);padding:0}.enq-wish label{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--ivory,#f3f0ea);cursor:pointer}.enq .enq-wish input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--brass,#c6a15b)}
+.enq .enq-promise{margin:-4px 0 0;font-size:14px;color:var(--ivory,#f3f0ea);max-width:none}.enq option:disabled{color:#8b949e}

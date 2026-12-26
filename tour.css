@@ -1,0 +1,104 @@
+/* The walk-through. Uses the site's colours when present, with the same values as fallbacks. */
+.tour{--t-ink:var(--night,#0d1826);--t-paper:var(--ivory,#f3f0ea);--t-brass:var(--brass,#c6a15b);--t-glow:var(--glow,#ffc98a);--t-hair:var(--hair,#f3f0ea38);--t-ease:var(--ease,cubic-bezier(.2,.7,.2,1));--t-pad:var(--pad,clamp(20px,4.5vw,96px));--t-plan:clamp(230px,18vw,330px);--t-large:min(780px,56vw);
+  position:absolute;inset:0;overflow:hidden;background:var(--t-ink);color:var(--t-paper);font:15px/1.45 var(--sans,Manrope,system-ui,sans-serif);user-select:none;-webkit-user-select:none;animation:tour-in .45s}
+@keyframes tour-in{from{opacity:0}}
+.tour *{box-sizing:border-box}
+.tour [hidden],.tour[hidden]{display:none!important}
+.tour p,.tour h2{margin:0;max-width:none}
+.tour button{font:500 15px var(--sans,Manrope,system-ui,sans-serif);color:inherit;background:none;border:0;padding:0;margin:0;min-height:44px;cursor:pointer}
+.tour :focus-visible{outline:2px solid var(--t-glow);outline-offset:3px}
+.tour h2:focus{outline:none}
+.tour-view{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none;transition:opacity .26s}
+.tour-view.tour-point{cursor:pointer}.tour-view.tour-drag{cursor:grabbing}
+.tour-dip{opacity:0}
+.tour-veil{position:absolute;inset:0;pointer-events:none;background:#1a140e;opacity:0}
+.tour-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#071322a8,transparent 16%,transparent 72%,#07132299)}
+
+/* names over the floor markers */
+.tour-spots{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .26s}
+.tour .tour-spot{position:absolute;left:0;top:0;min-height:38px;padding:0 17px;border-radius:99px;background:#0d1826d9;border:1px solid #f3f0ea80;white-space:nowrap;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,background .2s,border-color .2s;will-change:transform}
+.tour .tour-spot.tour-on{opacity:1;pointer-events:auto}
+.tour .tour-spot:hover,.tour .tour-spot:focus-visible{background:#1d3450;border-color:var(--t-glow)}
+.tour-spot.tour-below:after{content:'';position:absolute;left:50%;top:calc(100% + 6px);width:8px;height:8px;margin-left:-4px;border:solid var(--t-paper);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+
+.tour-top{position:absolute;inset:18px var(--t-pad) auto;display:flex;justify-content:space-between;align-items:center;gap:24px;pointer-events:none}
+.tour-top button{pointer-events:auto;text-shadow:0 1px 14px #071322;transition:color .2s}
+.tour-top button:hover{color:var(--t-glow)}
+.tour .tour-leave{display:flex;align-items:center;gap:12px}
+.tour-arrow{width:9px;height:9px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.tour-tools{display:flex;align-items:center;gap:26px}
+.tour .tour-round{border:1px solid #f3f0ea80;padding:0 20px;background:#0d182673}
+.tour .tour-round[aria-pressed=true]{background:var(--t-paper);color:var(--t-ink);text-shadow:none;border-color:var(--t-paper)}
+.tour-zoom{display:flex;gap:4px}
+.tour .tour-zoom button{position:relative;width:44px}
+.tour-zoom button:before,.tour-in:after{content:'';position:absolute;left:50%;top:50%;width:15px;height:1.5px;margin:-.75px 0 0 -7.5px;background:currentColor;box-shadow:0 0 8px #071322}
+.tour-in:after{transform:rotate(90deg)}
+
+.tour-low{position:absolute;left:var(--t-pad);bottom:34px;max-width:min(860px,calc(100% - 2*var(--t-pad) - var(--t-plan) - 28px));pointer-events:none;text-shadow:0 1px 20px #071322}
+.tour h2{font:400 clamp(32px,3.6vw,62px)/1.06 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 20;letter-spacing:-.03em;color:inherit}
+.tour-size{color:var(--mute,#c9ced3);font-variant-numeric:tabular-nums;margin-top:8px!important}.tour-size:empty{display:none}
+.tour-hint{min-height:1.5em;margin-top:6px!important;color:var(--t-paper)}
+.tour-rooms{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px;pointer-events:auto}
+.tour .tour-rooms button{min-height:40px;color:var(--mute,#c9ced3);text-shadow:0 1px 14px #071322;box-shadow:inset 0 0 var(--t-brass);transition:color .2s,box-shadow .3s}
+.tour .tour-rooms button:hover{color:var(--t-glow)}
+.tour .tour-rooms button[aria-current]{color:var(--t-paper);box-shadow:inset 0 -2px var(--t-brass);cursor:default}
+
+/* day and evening */
+.tour-light{position:relative;display:flex;border:1px solid #f3f0ea80;background:#0d182673}
+.tour .tour-light button{padding:0 16px;transition:background .3s,color .3s}
+.tour .tour-light button[aria-pressed=true]{background:var(--t-paper);color:var(--t-ink);text-shadow:none}
+.tour .tour-light.tour-dayonly button[aria-pressed=true]{background:#f3f0ea3d;color:inherit}
+.tour-light i{position:absolute;right:0;top:calc(100% + 6px);font-style:normal;font-size:13px;white-space:nowrap;text-shadow:0 1px 10px #071322;pointer-events:none}
+
+/* the way up */
+.tour .tour-lift{background:#6d5236e6;border-color:#e7c078}
+.tour .tour-lift:hover,.tour .tour-lift:focus-visible{background:#86663f;border-color:#ffe0ae}
+
+/* the plan */
+.tour-plan{position:absolute;right:var(--t-pad);bottom:34px;width:var(--t-plan);background:var(--t-paper);color:var(--t-ink);transition:width .45s var(--t-ease)}
+.tour-planhead{display:flex;justify-content:space-between;padding:0 14px;border-bottom:1px solid #0d182626}
+.tour .tour-planhead button{min-height:38px;font-size:13px}
+.tour .tour-planhead button:hover{color:#805623}
+.tour-plan :focus-visible{outline-color:#805623}
+.tour-paper{padding:6px}
+.tour-paper svg{display:block;width:100%;height:auto;max-height:min(30vh,300px)}
+.tour-large{width:var(--t-large)}.tour:has(.tour-large) .tour-low{max-width:calc(100% - 2*var(--t-pad) - var(--t-large) - 28px)}.tour-large .tour-paper svg{max-height:62vh}
+.tour-folded{width:auto;background:none;color:var(--t-paper)}
+.tour-folded .tour-paper,.tour-folded .tour-big{display:none}
+.tour-folded .tour-planhead{padding:0;border:0}
+.tour .tour-folded .tour-planhead button{min-height:44px;padding:0 20px;font-size:15px;border:1px solid #f3f0ea80;background:#0d182673}
+.tour .tour-folded .tour-planhead button:hover{color:var(--t-glow)}
+/* long plans get more width; two levels keep one size, so nothing jumps between them */
+.tour-wide{--t-plan:clamp(290px,25vw,460px);--t-large:min(980px,62vw)}
+.tour-levels{display:flex;border-bottom:1px solid #0d182626}
+.tour .tour-levels button{flex:1;min-height:34px;font-size:13px;transition:background .25s}
+.tour .tour-levels button:hover{background:#dfd6c7}
+.tour .tour-levels button[aria-pressed=true]{background:var(--t-ink);color:var(--t-paper);box-shadow:inset 0 -3px var(--t-brass)}
+.tour-levels:not([hidden])+.tour-paper svg{aspect-ratio:2.05}
+.tour-folded .tour-levels{display:none}
+/* while the guide speaks: the plan waits at the upper right */
+.tour-aside .tour-plan{bottom:auto;top:80px;transition:none}
+.tour-paper [data-layer]:not([data-layer=rooms]){pointer-events:none}
+.tour-paper [data-layer=labels]{display:none}.tour-large .tour-paper [data-layer=labels]{display:inline}
+.tour-paper [data-layer=furniture]{opacity:.45}.tour-large [data-layer=furniture]{opacity:1}
+.tour .shubh-plan .room{transition:fill .3s}
+.tour .shubh-plan .room.tour-can{cursor:pointer}
+.tour .shubh-plan .room.tour-can:hover{fill:#e6dac2}
+.tour .shubh-plan .room.tour-now{fill:#ecd5a6;cursor:default}
+.tour-me{pointer-events:none}
+.tour-cone{fill:#805623;opacity:.34}.tour-halo{fill:var(--t-paper)}.tour-dot{fill:#805623}
+
+.tour-cover{position:absolute;inset:0;display:grid;place-content:center;background:var(--t-ink);opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;font:400 clamp(28px,3vw,46px)/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 20}
+.tour-cover.tour-on{opacity:1;visibility:visible;transition:none}
+.tour-cover.tour-on~*{z-index:1}
+.tour:has(.tour-cover.tour-on) :is(.tour-low,.tour-plan,.tour-tools){visibility:hidden}
+.tour-top{z-index:2}
+.tour-fail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:min(400px,86vw);padding:26px 30px 20px;background:var(--t-ink);border-top:1px solid var(--t-brass);font-size:17px}
+.tour-fail div{display:flex;gap:26px;margin-top:20px}
+.tour .tour-again{padding:0 24px;background:var(--t-paper);color:var(--t-ink);font-weight:600}
+.tour .tour-again:hover{background:#e7cf9f}
+.tour .tour-stay:hover{color:var(--t-glow)}
+.tour .tour-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:720px){.tour-low,.tour-plan{bottom:22px}.tour-paper svg{max-height:27vh}}
+@media(max-width:800px){.tour-low{max-width:none;right:var(--t-pad)}.tour-plan{bottom:auto;top:76px;width:170px}.tour-tools{gap:14px}}
+@media(prefers-reduced-motion:reduce){.tour,.tour *,.tour *:before,.tour *:after{animation:none!important;transition:none!important}.tour .tour-view,.tour .tour-spots{transition:opacity .26s!important}}

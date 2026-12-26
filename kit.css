@@ -1,0 +1,21 @@
+/* Shared by units.html, privacy.html, brochure.html and the demo pages. Same colours, fonts and buttons as style.css. */
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--night:#0d1826;--deep:#091220;--ivory:#f3f0ea;--brass:#c6a15b;--glow:#ffc98a;--mute:#c9ced3;--hair:#f3f0ea38;--sans:Manrope,system-ui,sans-serif;--serif:"Bodoni Moda",Didot,Georgia,serif;--pad:clamp(20px,4.5vw,96px)}
+*{box-sizing:border-box}
+html{background:var(--night);scrollbar-color:#f3f0ea55 var(--night)}
+body{margin:0;color:var(--ivory);font:16px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-variation-settings:"opsz" 20;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button{font:500 15px var(--sans);color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{color:var(--ivory);background:#16263a;border:1px solid #f3f0ea30;border-radius:0;font:16px var(--sans);padding:10px 12px;min-height:44px}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+[hidden]{display:none!important}
+.primary{background:var(--ivory);color:var(--night);padding:0 26px;min-height:52px;font-weight:600;transition:background .25s}
+.primary:hover:not(:disabled){background:#e7cf9f}.primary:disabled{opacity:.5}
+.outline{border:1px solid #f3f0ea80;padding:0 18px}.outline:hover:not(:disabled){border-color:var(--glow);color:var(--glow)}.outline:disabled{opacity:.45}
+.mark{display:flex;gap:14px;align-items:center;text-decoration:none}.mark b{display:block;font:400 25px/1 var(--serif);font-variation-settings:"opsz" 11;letter-spacing:.02em}.mark small{font-size:13px;color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--pad)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}

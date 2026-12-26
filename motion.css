@@ -1,0 +1,58 @@
+/* The way from the lobby to the homes, and how each part after the film arrives. Only transform, opacity and clip-path move, nothing changes size.
+   Every rule waits for .m-on, which motion.js sets. Without the script, or with reduced motion, the page is simply there. */
+.m-on .m-wait,.m-on .m-blank .pv-sheet svg [data-layer]:not([data-layer=rooms]),.m-on .m-blank .pv-pill{opacity:0}
+
+/* ---- the lift doors */
+.m-doors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;visibility:hidden}
+.m-doors>i{position:absolute;top:0;bottom:0;width:50.1%;background:var(--night);transform:translateX(-102%)}
+.m-doors>i:last-child{right:0;transform:translateX(102%)}
+.m-doors b{position:absolute;inset:0;box-shadow:0 0 90px #04090fcc;background:repeating-linear-gradient(90deg,#f3f0ea09 0 1px,transparent 1px 34px),linear-gradient(90deg,transparent 60%,#c6a15b1f)}
+.m-doors b:after{content:'';position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(#c6a15b00,#e7cf9f 18% 82%,#c6a15b00)}
+.m-doors i:last-child b{transform:scaleX(-1)}
+
+@media screen and (min-width:1001px) and (min-height:560px){
+@supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+  /* the lobby stays where it is, the doors close in front of it, and the homes rise over the closed doors */
+  .m-on #homes{position:relative;z-index:1}
+  .m-on #film{view-timeline:--m-film block}
+  .m-on #film>.stick{animation:m-stay linear both;animation-timeline:--m-film;animation-range:exit 0% exit 100%}
+  .m-on .m-doors{animation:m-there linear both;animation-timeline:--m-film;animation-range:exit -30% exit 100%}
+  .m-on .m-doors>i{animation:m-left cubic-bezier(.5,.06,.25,1) both;animation-timeline:--m-film;animation-range:exit -30% exit 46%}
+  .m-on .m-doors>i:last-child{animation-name:m-right}
+  .m-on .m-doors b{animation:m-out linear both;animation-timeline:--m-film;animation-range:exit 44% exit 78%}
+  /* leaving the living room: the room moves slower than its frame */
+  .m-on #inside{view-timeline:--m-inside block}
+  .m-on #inside .door{animation:m-lag linear both;animation-timeline:--m-inside;animation-range:exit 0% exit 100%}
+  /* the tower at the end is already there while its section arrives */
+  .m-on #enquire{overflow:clip}
+  .m-on #enquire>img{animation:m-tower linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@keyframes m-stay{from{transform:none;visibility:visible}99.9%{visibility:visible}to{transform:translateY(100vh);transform:translateY(100dvh);visibility:hidden}}
+@keyframes m-there{from,to{visibility:visible}}
+@keyframes m-left{from{transform:translateX(-102%)}to{transform:none}}
+@keyframes m-right{from{transform:translateX(102%)}to{transform:none}}
+@keyframes m-out{to{opacity:0}}
+@keyframes m-lag{to{transform:translateY(26%)}}
+@keyframes m-tower{from{transform:translateY(-42%)}to{transform:none}}
+
+/* ---- the plan while it is being drawn */
+.m-pen rect{fill:var(--ink,#0d1826);transform-box:fill-box}
+.m-drawing [data-layer=walls]>:not(.m-pen){opacity:0}
+
+/* ---- headline lines */
+.m-word{display:inline-block;clip-path:inset(-.08em -.2em -.24em -.2em)}.m-word>span{display:inline-block}
+
+/* ---- answers to the pointer */
+.m-on .primary{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s var(--ease)}
+.m-on .primary:before{content:'';position:absolute;inset:0;z-index:-1;background:#e7cf9f;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--ease)}
+.m-on .paper .primary:before{background:#1d3450}
+@media(hover:hover){
+  .m-on .primary:not(:disabled):hover{background:var(--ivory)}.m-on .paper .primary:not(:disabled):hover{background:var(--night)}
+  .m-on .primary:not(:disabled):hover:before{clip-path:circle(var(--far,150%) at var(--x,50%) var(--y,50%))}
+  .m-on #rows button:hover:after{transform:none}.m-on #rows button:hover b{transform:translateX(7px)}
+}
+.m-on .primary:not(:disabled):active{transform:scale(.975);transition-duration:.12s}
+.m-on #rows button{position:relative}.m-on #rows b{transition:transform .5s var(--ease)}
+.m-on #rows button:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--glow);transform:scaleX(0);transform-origin:var(--x,0) 50%;transition:transform .6s var(--ease)}
+
+@media print{.m-on .m-wait,.m-on .m-blank [data-layer]{opacity:1!important}.m-doors{display:none}}

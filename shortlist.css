@@ -1,0 +1,34 @@
+/* "Your homes" and the Save buttons. The same colours as style.css, with the same values as fallbacks. */
+[data-save]{white-space:nowrap}[data-save]:before{content:'';display:inline-block;flex:none;width:12px;height:16px;margin-right:9px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M1 1h10v13.5L6 10.8 1 14.5z' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}[data-save].is-saved:before{--mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M0 0h12v16l-6-4.3L0 16z'/%3E%3C/svg%3E")}
+.save-full{font-size:14px;max-width:26ch}
+dialog.sl{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;border:0;border-left:1px solid var(--hair,#f3f0ea38);background:var(--night,#0d1826);color:var(--ivory,#f3f0ea);font:16px/1.5 var(--sans,Manrope,system-ui,sans-serif);overflow:hidden}
+dialog.sl.sl-wide{width:min(1120px,100vw)}dialog.sl::backdrop{background:#071322b8}
+dialog.sl[open]{display:flex;flex-direction:column;animation:sl-in .35s var(--ease,cubic-bezier(.2,.7,.2,1))}@keyframes sl-in{from{opacity:0;transform:translateX(24px)}}
+.sl *,.sl-sheet *{box-sizing:border-box}.sl p,.sl h2,.sl h3{margin:0;max-width:none}.sl :focus-visible{outline:2px solid var(--glow,#ffc98a);outline-offset:3px}.sl h2:focus{outline:none}
+.sl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 32px 20px}.sl .sl-head h2{font:400 44px/1.06 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 18;letter-spacing:-.03em}
+.sl .sl-close,.sl .sl-back{color:var(--mute,#c9ced3);min-height:44px}.sl .sl-back{display:block;margin-top:-10px}.sl .sl-back:before{content:'← '}.sl .sl-close:hover,.sl .sl-back:hover,.sl .sl-quiet:hover{color:var(--glow,#ffc98a)}
+.sl-body{flex:1;min-height:0;overflow-y:auto;padding:4px 32px 24px;scrollbar-color:#f3f0ea55 transparent}.sl-empty{color:var(--mute,#c9ced3);font-size:18px;max-width:34ch!important}
+.sl-list{list-style:none;margin:0;padding:0}.sl-home{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--hair,#f3f0ea38)}
+.sl-plan{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--ivory,#f3f0ea);padding:6px}
+.sl h3{font:400 28px/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 14;letter-spacing:-.02em}.sl-text p{margin-top:6px;color:var(--mute,#c9ced3);font-size:15px}
+.sl-status{color:var(--ivory,#f3f0ea);font-weight:600;white-space:nowrap}.sl-available:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass,#c6a15b);margin-right:7px;vertical-align:1px}
+.sl-acts{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.sl-quiet{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:15px;color:inherit;text-decoration:underline;text-decoration-color:#f3f0ea60;text-underline-offset:5px}
+.sl .sl-pick{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15px;color:inherit;cursor:pointer}.sl .sl-pick input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--brass,#c6a15b)}
+.sl-foot{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:18px 32px 20px;border-top:1px solid var(--hair,#f3f0ea38);background:#111f31}.sl .sl-line{border:1px solid #f3f0ea80;padding:0 20px;min-height:52px;font-weight:600}.sl .sl-line:hover{border-color:var(--glow,#ffc98a);color:var(--glow,#ffc98a)}
+.sl .sl-hint{flex-basis:100%;font-size:14px;line-height:1.45;color:var(--mute,#c9ced3)}.sl .sl-hint:empty{display:none}.sl .sl-body>.sl-hint{margin-top:16px}
+.sl-scroll{overflow-x:auto}.sl-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}.sl-table th,.sl-table td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--hair,#f3f0ea38);font-weight:500}.sl-table tbody th{width:17%;padding-left:14px;font-size:14px;color:var(--mute,#c9ced3)}
+.sl-table thead th,.sl-table thead td{border:0;padding-top:0;vertical-align:bottom}.sl-table thead .sl-plan{max-width:270px}.sl-table thead b{display:block;margin-top:14px;font:400 30px/1.1 var(--serif,"Bodoni Moda",Georgia,serif);font-variation-settings:"opsz" 14;letter-spacing:-.02em}.sl-table thead span{font-size:14px;color:var(--mute,#c9ced3)}.sl-table small{display:block;font-size:14px;font-weight:400;color:var(--mute,#c9ced3)}
+.sl-table tbody tr:not(.sl-differs) td{color:var(--mute,#c9ced3)}.sl-table .sl-differs th{box-shadow:inset 3px 0 var(--brass,#c6a15b)}.sl-table .sl-differs td{font-weight:600}
+.sl-only-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sl-sheet{display:none}
+@media(max-width:640px){.sl-head{padding:18px 20px 14px}.sl .sl-head h2{font-size:36px}.sl-body{padding:4px 20px 20px}.sl-foot{padding:14px 20px}.sl-home{grid-template-columns:92px minmax(0,1fr);gap:16px}.sl-table{min-width:560px}.sl-table tbody th{position:sticky;left:0;background:var(--night,#0d1826);width:112px}}
+@media(prefers-reduced-motion:reduce){dialog.sl[open]{animation:none}}
+/* One sheet of A4 */
+@media print{
+html.sl-printing,html.sl-printing body{background:#fff!important;height:auto!important;overflow:visible!important}html.sl-printing body>*:not(.sl-sheet){display:none!important}
+html.sl-printing .sl-sheet{display:block;color:#0d1826;font:10.5pt/1.4 var(--sans,Manrope,system-ui,sans-serif)}
+.sl-sheet p{margin:0;max-width:none}.sl-sheet .sl-sheet-name{font-size:10.5pt;color:#4d5661}.sl-sheet h1{font:400 27pt/1.1 var(--serif,"Bodoni Moda",Georgia,serif);letter-spacing:-.02em;margin:1mm 0 7mm;white-space:normal}
+.sl-sheet .sl-table{font-size:10.5pt}.sl-sheet .sl-table th,.sl-sheet .sl-table td{padding:2.6mm 4mm 2.6mm 0;border-color:#0d182640}.sl-sheet .sl-table tbody th,.sl-sheet .sl-table small,.sl-sheet .sl-table thead span,.sl-sheet .sl-table tbody tr:not(.sl-differs) td{color:#4d5661;font-size:10.5pt}.sl-sheet .sl-table tbody th{padding-left:3mm}
+.sl-sheet .sl-table thead b{font-size:18pt;margin-top:3mm}.sl-sheet .sl-plan{background:none;padding:0;max-width:52mm;max-height:45mm}.sl-sheet .sl-differs th{box-shadow:none;border-left:1mm solid #c6a15b}.sl-sheet .sl-hint{margin-top:4mm;font-size:10pt;color:#4d5661}
+@page{size:A4;margin:14mm}
+}
