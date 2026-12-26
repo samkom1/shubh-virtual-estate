@@ -1,0 +1,37 @@
+/* Phones only: the room stays free for the finger. Upright phones, and phones held sideways. Computers and tablets never read this. */
+@media(max-width:700px),(pointer:coarse) and (max-height:500px){
+  /* the buttons at the top: one line, swipe it sideways */
+  .tour .tour-top{align-items:center!important;top:8px;gap:16px}
+  .tour .tour-leave{flex:none}
+  .tour .tour-tools{flex:0 1 auto;min-width:0;flex-wrap:nowrap;justify-content:flex-start;gap:0 18px!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;pointer-events:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);padding:0 22px 0 14px}
+  .tour .tour-tools::-webkit-scrollbar{display:none}
+  .tour .tour-tools>*{flex:none}
+  /* title, size and hint take little room */
+  .tour .tour-low{left:var(--t-pad);right:var(--t-pad);bottom:max(14px,env(safe-area-inset-bottom));max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+  .tour .tour-low h2{font-size:28px}
+  .tour .tour-size{margin:0!important;font-size:14px}
+  .tour .tour-hint{flex:0 0 100%;margin:2px 0 0!important;font-size:14px;min-height:0}
+  /* the tour bar: one slim line, swipe it sideways */
+  .tour .tour-guide{order:-1;flex:0 0 100%;width:100%;flex-wrap:nowrap;position:relative;margin:0 0 12px;padding:3px 0 0}
+  .tour .tour-guide .tour-way{position:absolute;left:0;right:0;top:0;gap:3px}
+  .tour .tour-guide>span{display:none}
+  .tour .tour-guide>div{flex:1;min-width:0;flex-wrap:nowrap;gap:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-right:16px}
+  .tour .tour-guide button{flex:none;min-height:44px;white-space:nowrap}
+  .tour .tour-guide .tour-main{padding:0 16px}
+  .tour .tour-guide>div>button:first-child:not(.tour-main){padding-left:14px}
+  /* the names of the rooms: one line, swipe it sideways */
+  .tour .tour-rooms{flex:0 0 100%;flex-wrap:nowrap;gap:0 22px;margin-top:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .tour .tour-rooms button{flex:none;min-height:44px;white-space:nowrap}
+  .tour .tour-guide>div::-webkit-scrollbar,.tour .tour-rooms::-webkit-scrollbar{display:none}
+  /* the plan: closed at first, and large enough to use when it is opened */
+  .tour .tour-plan{--t-plan:min(300px,calc(100vw - 2*var(--t-pad)));width:var(--t-plan);top:62px;bottom:auto;z-index:1}
+  .tour .tour-plan.tour-folded{width:auto}
+  .tour .tour-plan .tour-big{display:none}
+  .tour .tour-planhead{justify-content:flex-end}
+  .tour .tour-planhead button{min-height:44px;font-size:14px}
+  .tour .tour-levels button{min-height:44px}
+}
+@media(pointer:coarse) and (max-height:500px){
+  .tour .tour-hint{display:none}.tour .tour-low{right:auto;width:min(560px,62vw)}
+  .tour .tour-paper svg{max-height:calc(100vh - 190px)}
+}
