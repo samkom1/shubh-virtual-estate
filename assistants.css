@@ -1,0 +1,24 @@
+/* Meera and Rahul as AI assistants, see assistants.js */
+#assistants{padding:0 var(--pad) clamp(90px,13vh,170px)}
+#assistants .lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(300px,4fr);gap:clamp(28px,3.6vw,70px)}#assistants .lead h2{max-width:14ch}
+.as-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(300px,4fr);gap:clamp(28px,3.6vw,70px)}
+.as-two{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-self:start}
+.as-one{position:relative;aspect-ratio:4/5;overflow:hidden;background:#8d7765;cursor:pointer}
+.as-one video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .35s}
+.as-one .as-talkfilm{opacity:0}.as-film .as-talkfilm{opacity:1}
+.as-one:after{content:'';position:absolute;inset:0;background:var(--night);opacity:0;transition:opacity .5s;pointer-events:none}
+.as-talk .as-one:not(.as-on):after{opacity:.5}
+.as-foot{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 16px;padding:90px clamp(14px,1.5vw,28px) clamp(14px,1.5vw,28px);background:linear-gradient(#0d182600,#0d1826b8 48%,#0d1826f2)}
+.as-foot b{font:400 clamp(32px,3.1vw,56px)/1 var(--serif);font-variation-settings:"opsz" 16;letter-spacing:-.02em}
+.as-words{grid-column:1/-1;margin:0;max-width:none;min-height:3em;display:flex;align-items:end;font-size:clamp(16px,1.25vw,21px);line-height:1.5;font-weight:500;text-wrap:balance}
+.as-foot .primary{min-width:134px;padding:0 20px}
+.as-jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.as-jobs li{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0;border-top:1px solid var(--hair);transition:padding .4s var(--ease),box-shadow .3s}
+.as-jobs li:last-child{border-bottom:1px solid var(--hair)}
+.as-jobs h3{margin:0;font-size:18px;font-weight:600;line-height:1.35;transition:color .3s}
+.as-jobs p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.as-jobs .as-now{padding-left:20px;box-shadow:inset 2px 0 var(--brass)}.as-now h3{color:var(--glow)}
+#assistants .as-note{margin-top:22px;max-width:none;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.as-grid{grid-template-columns:minmax(0,1fr)}.as-foot b{font-size:38px}}
+@media(max-width:640px){#assistants .lead{grid-template-columns:minmax(0,1fr)}.as-two{grid-template-columns:1fr;margin:0 calc(var(--pad)*-1)}.as-one{aspect-ratio:1/1.08}.as-words{min-height:1.5em}.as-foot{padding-top:70px}}
+@media(prefers-reduced-motion:reduce){.as-one video,.as-one:after,.as-jobs li,.as-jobs h3{transition:none}}
